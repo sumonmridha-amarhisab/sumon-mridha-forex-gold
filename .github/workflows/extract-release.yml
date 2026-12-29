@@ -25,7 +25,14 @@ jobs:
             SRC=$(dirname "$INDEX")
           fi
           cp -a "$SRC"/. .
-          rm -f "SUMON-MRIDHA-v1.3.0-GitHub.zip" .github/workflows/extract-release.yml
+          shopt -s nullglob
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            base=$(basename "$f")
+            if [ "$base" != "extract-release.yml" ]; then
+              mv "$f" "$base.pending"
+            fi
+          done
+          rm -f "SUMON-MRIDHA-v1.3.0-GitHub.zip"
           rm -rf __MACOSX
           find . -name .DS_Store -delete
           ls -la
