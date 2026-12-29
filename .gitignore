@@ -1,0 +1,20 @@
+# Signing secrets — NEVER commit these
+*.keystore
+*.jks
+keystore.properties
+github-secrets.txt
+*-secrets.txt
+local.properties
+
+# Build output
+android/app/build/
+android/build/
+android/.gradle/
+*.apk
+*.aab
+.gradle/
+build/
+
+# Misc
+.DS_Store
+node_modules/

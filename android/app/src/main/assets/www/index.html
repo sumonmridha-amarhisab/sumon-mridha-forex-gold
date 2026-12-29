@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SUMON MRIDHA — Forex Gold & Crypto Trade</title>
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/png" href="logo.png">
+<meta name="description" content="SUMON MRIDHA — Forex Gold & Crypto Trade. Live XAU/USD gold price, TradingView chart and indicator-based analysis.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+:root{
+  --bg:#0b0f14;--panel:#121922;--panel2:#171f2a;--line:#243142;
+  --text:#f2f5f8;--muted:#9fb0c0;--gold:#f5c542;--green:#18c964;
+  --red:#ff4d5e;--amber:#ffb020;--blue:#3ea6ff;--radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1d2a3a 0,var(--bg) 55%);color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+header{text-align:center;padding:18px 10px 8px}
+.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 20%;display:block;margin:0 auto 12px;box-shadow:0 10px 34px rgba(245,197,66,.22)}
+h1{margin:0;font-size:clamp(30px,7vw,54px);letter-spacing:.14em;font-weight:900;
+  background:linear-gradient(180deg,#ffe9a8,var(--gold) 55%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-top:6px}
+.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--text)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 10px var(--green)}
+.dot.closed{background:var(--red);box-shadow:0 0 10px var(--red)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+nav button,.tf button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:14px;padding:14px 10px;font-size:16px;font-weight:800}
+nav button.active{background:linear-gradient(180deg,#ffd968,var(--gold));color:#1a1400;border-color:var(--gold)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+.priceRow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.symbol{font-size:15px;letter-spacing:.18em;color:var(--gold);font-weight:900}
+.bigPrice{font-size:clamp(38px,9vw,64px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.change{font-weight:800;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--amber)}
+.meta{color:var(--muted);font-size:13px;line-height:1.6}
+.counters{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin-top:12px}
+.mktBig{font-size:34px;font-weight:900;letter-spacing:.06em}
+.mktOpen{color:var(--green)}.mktClosed{color:var(--red)}
+.mktLine{margin-top:10px;text-align:center;font-size:15px;font-weight:700;line-height:1.7}
+.mktLine .sub{color:var(--muted);font-size:13px;font-weight:600}
+.counter{background:#0d141d;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.counter .t{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.counter .l{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#tvChart{height:460px;border-radius:14px;overflow:hidden;background:#0d141d;border:1px solid var(--line)}
+@media(max-width:640px){#tvChart{height:380px}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.btns{grid-template-columns:1fr}}
+.btn{cursor:pointer;border:0;border-radius:14px;padding:16px 12px;font-size:16px;font-weight:900}
+.btn.gold{background:linear-gradient(180deg,#ffd968,var(--gold));color:#1a1400}
+.btn.blue{background:linear-gradient(180deg,#63bcff,var(--blue));color:#00182e}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.55}
+.result{display:none}
+.result.show{display:block}
+.dir{font-size:clamp(26px,6vw,40px);font-weight:900}
+.bar{height:16px;border-radius:999px;overflow:hidden;display:flex;background:#2a1216;margin:10px 0 4px}
+.bar .buyPart{background:var(--green);height:100%}
+.bar .sellPart{background:var(--red);height:100%}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.level{background:#0d141d;border:1px solid var(--line);border-radius:14px;padding:12px}
+.level .l{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.level .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:3px}
+ul.reasons{margin:8px 0;padding-left:20px;line-height:1.75;color:#dbe6f0}
+canvas#annotated{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#0d141d}
+.tf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tf button{padding:10px 18px}
+.tf button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.pair{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:13px}
+.pair .name{font-weight:900;letter-spacing:.04em}
+.pair .p{font-size:19px;font-weight:900;margin:6px 0 2px;font-variant-numeric:tabular-nums;word-break:break-all}
+.pair .c{font-size:12px;font-weight:800}
+.hist{margin-top:10px;display:flex;align-items:flex-end;gap:6px}
+.hist .hc{flex:1;text-align:center}
+.hist .wick{width:2px;margin:0 auto}
+.hist .body{width:70%;margin:0 auto;border-radius:2px;min-height:4px}
+.hist .mark{font-weight:900;font-size:15px;margin-top:3px}
+.hist .sum{font-size:12px;font-weight:900;line-height:1.5;text-align:left;padding-left:6px;border-left:1px solid var(--line)}
+.histLbl{margin-top:10px;color:var(--muted);font-size:11px;letter-spacing:.05em}
+.signal{margin-top:10px;border-radius:10px;padding:9px 6px;text-align:center;font-weight:900;font-size:14px}
+.signal.buy{background:rgba(24,201,100,.16);color:var(--green);border:1px solid rgba(24,201,100,.5)}
+.signal.sell{background:rgba(255,77,94,.14);color:var(--red);border:1px solid rgba(255,77,94,.5)}
+.signal.waitS{background:rgba(255,176,32,.13);color:var(--amber);border:1px solid rgba(255,176,32,.5)}
+.small{font-size:12px;color:var(--muted);line-height:1.65}
+.warn{border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);border-radius:14px;padding:13px 15px;line-height:1.7;font-size:14px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="SUMON MRIDHA logo">
+    <h1>SUMON MRIDHA</h1>
+    <div class="sub">Forex Gold &bull; Crypto Trade</div>
+    <div class="topbar">
+      <span class="pill"><span id="marketDot" class="dot"></span><b id="marketStatus">Market checking…</b></span>
+      <span class="pill">ঢাকা সময়: <b id="clock">--:--:--</b></span>
+      <span class="pill">Data: <b id="dataStatus">Connecting…</b></span>
+    </div>
+  </header>
+
+  <nav>
+    <button id="tab1" class="active" onclick="showScreen(1)">Screen 1<br>Forex Trade (Gold)</button>
+    <button id="tab2" onclick="showScreen(2)">Screen 2<br>Forex / Binary Trade</button>
+  </nav>
+
+  <!-- ============ SCREEN 1 : FOREX GOLD ============ -->
+  <section id="screen1">
+    <div class="card">
+      <div class="priceRow">
+        <div>
+          <div class="symbol">XAU / USD — GOLD</div>
+          <div class="bigPrice" id="goldPrice">----.--</div>
+          <div class="change" id="goldChange">Live price loading…</div>
+          <div class="meta" id="goldBidAsk" style="font-variant-numeric:tabular-nums"></div>
+        </div>
+        <div class="meta" style="text-align:right">
+          শেষ আপডেট: <span id="goldUpdated">—</span><br>
+          <span id="goldSource">Source: loading…</span>
+        </div>
+      </div>
+      <div class="counters">
+        <div class="counter"><div class="l">1m Candle শেষ হতে</div><div class="t" id="cd1m">--:--</div></div>
+        <div class="counter"><div class="l">Gold Market এখন</div><div class="mktBig" id="mktBig1">—</div></div>
+        <div class="counter"><div class="l">15m Candle শেষ হতে</div><div class="t" id="cd15m">--:--</div></div>
+      </div>
+      <div class="mktLine" id="mktLine1"></div>
+    </div>
+
+    <div class="card">
+      <div class="symbol" style="margin-bottom:10px">LIVE CHART — 15 MINUTE (TradingView)</div>
+      <div class="meta" style="margin:4px 0 6px"><b style="color:var(--amber)">⚡ LIVE Tick Chart (1m)</b> — উপরের দামের সঙ্গে একই feed, প্রতি tick-এ candle নড়ে</div>
+      <canvas id="liveChart" width="1200" height="420" style="width:100%;height:auto;border-radius:14px;background:#0d141d;border:1px solid var(--line)"></canvas>
+      <div class="meta" style="margin:10px 0 6px">TradingView Chart (15m) — আলাদা feed, কয়েক সেকেন্ড এদিক-ওদিক হতে পারে</div>
+      <div id="tvChart"><div class="meta" style="padding:16px">Chart loading… ইন্টারনেট সংযোগ লাগবে।</div></div>
+      <p class="small">Chart: TradingView-এর OANDA XAU/USD feed। Vantage-এর নিজস্ব feed পাবলিকভাবে পাওয়া যায় না, তাই Vantage-এর দামের সঙ্গে সামান্য পার্থক্য থাকতে পারে — ট্রেড নেওয়ার আগে নিজের Vantage চার্টে দাম মিলিয়ে নাও।</p>
+    </div>
+
+    <div class="card">
+      <div class="btns">
+        <button class="btn gold" id="btnA1" onclick="runAnalysis1()">📊 Analysis 1<br><span style="font-size:13px;font-weight:700">এখনই লাইভ অ্যানালাইসিস (Buy/Sell %)</span></button>
+        <button class="btn blue" id="btnA2" onclick="runAnalysis2()">🎯 Analysis 2<br><span style="font-size:13px;font-weight:700">পরের সেটআপ — কোন লেভেলে ট্রেড নেব</span></button>
+      </div>
+      <p class="small">দুটো অ্যানালাইসিসই লাইভ 15-minute candle data থেকে হিসাব করা হয় (EMA, RSI, MACD, ATR, Support/Resistance, Liquidity)।</p>
+    </div>
+
+    <div class="card result" id="result1"></div>
+
+    <div class="card result" id="result2wrap">
+      <div id="result2"></div>
+      <div class="symbol" style="margin:16px 0 10px">MARK করা 15m CHART (Screenshot-এর মতো)</div>
+      <canvas id="annotated" width="1080" height="620"></canvas>
+      <div style="margin-top:12px">
+        <button class="btn gold" onclick="downloadChart()">⬇️ এই Chart ছবি Download করো (PNG)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 : FOREX / BINARY ============ -->
+  <section id="screen2" class="hidden">
+    <div class="card">
+      <div class="priceRow">
+        <div>
+          <div class="symbol">FOREX / BINARY — 20 REAL PAIRS (OTC ছাড়া)</div>
+          <div class="meta" style="margin-top:6px">প্রতি candle শেষ হলেই পরের candle-এর signal অটোমেটিক আপডেট হয়।<br>
+          <b style="color:var(--green)">UP / BUY = সবুজ</b> &nbsp; <b style="color:var(--red)">DOWN / SELL = লাল</b> &nbsp; <b style="color:var(--amber)">70%-এর নিচে হলে WAIT</b></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div class="counter" style="min-width:150px"><div class="l">Real Market এখন</div><div class="mktBig" id="mktBig2">—</div></div>
+          <div class="counter" style="min-width:150px"><div class="l">পরের Candle শুরু হতে</div><div class="t" id="cdPair">--:--</div></div>
+        </div>
+      </div>
+      <div class="mktLine" id="mktLine2"></div>
+      <div class="tf" style="margin-top:14px">
+        <span class="meta"><b>Timeframe:</b></span>
+        <button data-tf="1m" class="active" onclick="setTf('1m',this)">1 Minute (Auto)</button>
+        <button data-tf="5m" onclick="setTf('5m',this)">5 Minute</button>
+        <button data-tf="15m" onclick="setTf('15m',this)">15 Minute</button>
+        <span class="meta" id="pairUpdated"></span>
+      </div>
+      <p class="small" style="margin-top:10px">মনে রাখো: signal-এর 70% হলো indicator score, প্রকৃত জয়ের সম্ভাবনা নয়। Quotex-এ payout 80%-এর নিচে হলে সাবধান, 70%-এর নিচে এড়িয়ে চলো। Trade duration অনুযায়ী timeframe মেলাও (5+ মিনিটের trade হলে 5m select করো)।</p>
+      <div class="grid" id="pairGrid"></div>
+      <p class="small" style="margin-top:14px">Live price ও candle: public real-forex feed (biquote)। Quotex-এর নিজস্ব feed পাবলিক API-তে পাওয়া যায় না, তাই Quotex-এর দামের সঙ্গে সামান্য পার্থক্য থাকতে পারে। OTC pair বাদ দেওয়া হয়েছে; real forex market শনিবার–রবিবার বন্ধ থাকে, তখন শেষ দাম দেখাবে ও signal WAIT থাকবে।</p>
+    </div>
+  </section>
+
+  <div class="warn">
+    ⚠️ <b>ঝুঁকির সতর্কতা:</b> এখানকার % হলো indicator-ভিত্তিক সম্ভাবনার হিসাব — 100% নিশ্চিত signal বলে কিছু নেই।
+    কোনো signal-ই লাভের গ্যারান্টি দেয় না। নিজের ঝুঁকি বুঝে, ছোট lot / ছোট amount দিয়ে, আগে demo-তে যাচাই করে তারপর ট্রেড নাও।
+  </div>
+  <footer>SUMON MRIDHA &bull; Forex Gold + Forex/Binary Analysis &bull; <b>v1.3.0 — Photo Logo + Instant Signal</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+"use strict";
+/* ================= CONFIG ================= */
+const GOLD_SYMBOL = "PAXGUSDT"; // gold-backed token; candle analysis-এর জন্য, spot price দিয়ে scale করা হয়
+const PAIRS = [
+  ["EURUSD","EUR/USD"],["GBPUSD","GBP/USD"],["USDJPY","USD/JPY"],["AUDUSD","AUD/USD"],
+  ["USDCHF","USD/CHF"],["USDCAD","USD/CAD"],["EURGBP","EUR/GBP"],["EURJPY","EUR/JPY"],
+  ["GBPJPY","GBP/JPY"],["AUDJPY","AUD/JPY"],["EURCHF","EUR/CHF"],["GBPCHF","GBP/CHF"],
+  ["EURCAD","EUR/CAD"],["GBPCAD","GBP/CAD"],["AUDCAD","AUD/CAD"],["AUDCHF","AUD/CHF"],
+  ["EURAUD","EUR/AUD"],["GBPAUD","GBP/AUD"],["CHFJPY","CHF/JPY"],["CADJPY","CAD/JPY"]
+];
+const BINANCE = "https://api.binance.com/api/v3";
+let pairTf = "1m";
+let goldCandles = [], goldSpot = null, goldProxy = null, lastPlan = null;
+let goldBaseSpot = null, goldBaseProxy = null, goldDayOpen = null;
+let goldLive = null, goldLiveBase = null, goldLiveAt = 0; // XAUUSDT live tick (ঘন ঘন নড়ে)
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const fmt = (n,d=2)=> (n==null||isNaN(n)) ? "—" : Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function decimalsFor(p){ if(p>=100) return 2; if(p>=1) return 3; return 4; }
+async function getJSON(url){ const r=await fetch(url); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+function showScreen(n){
+  $("screen1").classList.toggle("hidden", n!==1);
+  $("screen2").classList.toggle("hidden", n!==2);
+  $("tab1").classList.toggle("active", n===1);
+  $("tab2").classList.toggle("active", n===2);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= CLOCK / MARKET STATUS / COUNTDOWN ================= */
+function forexOpen(now=new Date()){
+  // Forex (gold) approx: Fri 22:00 UTC close -> Sun 22:00 UTC open. শনি-রবিবার বন্ধ।
+  const d=now.getUTCDay(), h=now.getUTCHours();
+  if(d===6) return false;                 // Saturday
+  if(d===0 && h<22) return false;         // Sunday daytime
+  if(d===5 && h>=22) return false;        // Friday night
+  return true;
+}
+function countdownText(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  const m=Math.floor(sec/60), s=sec%60;
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function secsToNext(mins){
+  const step=mins*60, now=Math.floor(Date.now()/1000);
+  return step-(now%step);
+}
+function nextTransition(now=new Date()){
+  // open হলে পরের শুক্রবার 22:00 UTC close; closed হলে পরের রবিবার 22:00 UTC open
+  const open=forexOpen(now);
+  for(let add=0;add<9;add++){
+    const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+add,22,0,0));
+    if(d<=now) continue;
+    const day=d.getUTCDay();
+    if(open && day===5) return {at:d,toOpen:false};
+    if(!open && day===0) return {at:d,toOpen:true};
+  }
+  return null;
+}
+function durText(ms){
+  let sec=Math.max(0,Math.floor(ms/1000));
+  const d=Math.floor(sec/86400); sec%=86400;
+  const h=Math.floor(sec/3600); sec%=3600;
+  const m=Math.floor(sec/60), s=sec%60;
+  const parts=[];
+  if(d) parts.push(d+" দিন");
+  parts.push(h+" ঘণ্টা", m+" মিনিট", s+" সেকেন্ড");
+  return parts.join(" ");
+}
+setInterval(()=>{
+  const now=new Date();
+  $("clock").textContent=now.toLocaleTimeString("en-GB",{timeZone:"Asia/Dhaka"});
+  const open=forexOpen(now);
+  $("marketStatus").textContent=open?"Forex Market OPEN":"Forex Market CLOSED (শনি–রবিবার)";
+  $("marketDot").className="dot"+(open?"":" closed");
+  $("cd1m").textContent=open?countdownText(secsToNext(1)):"00:00";
+  $("cd15m").textContent=open?countdownText(secsToNext(15)):"00:00";
+  const tfMin = pairTf==="1m"?1:pairTf==="5m"?5:15;
+  $("cdPair").textContent=open?countdownText(secsToNext(tfMin)):"00:00";
+  const tr=nextTransition(now);
+  const dateStr=now.toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const whenStr=tr?tr.at.toLocaleString("bn-BD",{timeZone:"Asia/Dhaka",weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):"";
+  const line=open
+    ? `🟢 <span class="mktOpen">MARKET OPEN</span> — বন্ধ হতে বাকি: <b>${tr?durText(tr.at-now):"—"}</b><br><span class="sub">আজ: ${dateStr} (ঢাকা) &bull; Market বন্ধ হবে: ${whenStr} (ঢাকা সময়, আনুমানিক)</span>`
+    : `🔴 <span class="mktClosed">MARKET CLOSED</span> — খুলতে বাকি: <b>${tr?durText(tr.at-now):"—"}</b><br><span class="sub">আজ: ${dateStr} (ঢাকা) &bull; Market খুলবে: ${whenStr} (ঢাকা সময়, আনুমানিক)</span>`;
+  ["mktBig1","mktBig2"].forEach(id=>{ const el=$(id); if(el){ el.textContent=open?"OPEN":"CLOSED"; el.className="mktBig "+(open?"mktOpen":"mktClosed"); }});
+  ["mktLine1","mktLine2"].forEach(id=>{ const el=$(id); if(el) el.innerHTML=line; });
+},250);
+
+/* ================= TRADINGVIEW CHART ================= */
+try{
+  new TradingView.widget({
+    container_id:"tvChart", autosize:true, symbol:"OANDA:XAUUSD",
+    interval:"15", timezone:"Asia/Dhaka", theme:"dark", style:"1",
+    locale:"en", hide_side_toolbar:false, allow_symbol_change:false,
+    studies:["STD;EMA","STD;RSI"]
+  });
+}catch(e){ /* offline হলে fallback লেখা থাকবে */ }
+
+/* ================= INDICATORS ================= */
+function emaSeries(values,period){
+  const k=2/(period+1), out=[]; let prev=null;
+  values.forEach((v,i)=>{
+    if(i<period-1){ out.push(null); return; }
+    if(prev===null){ prev=values.slice(0,period).reduce((a,b)=>a+b,0)/period; }
+    else prev=v*k+prev*(1-k);
+    out.push(prev);
+  });
+  return out;
+}
+function rsi(closes,period=14){
+  if(closes.length<period+1) return 50;
+  let gain=0,loss=0;
+  for(let i=closes.length-period;i<closes.length;i++){
+    const d=closes[i]-closes[i-1];
+    if(d>0)gain+=d; else loss-=d;
+  }
+  if(loss===0) return 100;
+  const rs=(gain/period)/(loss/period);
+  return 100-(100/(1+rs));
+}
+function macdHist(closes){
+  const fast=emaSeries(closes,12), slow=emaSeries(closes,26);
+  const line=closes.map((_,i)=>(fast[i]!=null&&slow[i]!=null)?fast[i]-slow[i]:null).filter(v=>v!=null);
+  if(line.length<10) return 0;
+  const sig=emaSeries(line,9);
+  return line[line.length-1]-(sig[sig.length-1]||0);
+}
+function atr(candles,period=14){
+  if(candles.length<period+1) return 0;
+  let sum=0;
+  for(let i=candles.length-period;i<candles.length;i++){
+    const c=candles[i], pc=candles[i-1].close;
+    sum+=Math.max(c.high-c.low,Math.abs(c.high-pc),Math.abs(c.low-pc));
+  }
+  return sum/period;
+}
+function swings(candles,look=3){
+  const highs=[],lows=[];
+  for(let i=look;i<candles.length-look;i++){
+    let isH=true,isL=true;
+    for(let j=i-look;j<=i+look;j++){
+      if(candles[j].high>candles[i].high)isH=false;
+      if(candles[j].low<candles[i].low)isL=false;
+    }
+    if(isH)highs.push(candles[i].high);
+    if(isL)lows.push(candles[i].low);
+  }
+  return {highs,lows};
+}
+
+/* Core scoring: returns buy% / sell% + reasons (বাংলা) */
+function analyse(candles){
+  const closes=candles.map(c=>c.close);
+  const price=closes[closes.length-1];
+  const e9=emaSeries(closes,9), e21=emaSeries(closes,21), e50=emaSeries(closes,50);
+  const ema9=e9[e9.length-1], ema21=e21[e21.length-1], ema50=e50[e50.length-1]||ema21;
+  const r=rsi(closes), hist=macdHist(closes), a=atr(candles);
+  const sw=swings(candles);
+  const resList=sw.highs.filter(v=>v>price).sort((x,y)=>x-y);
+  const supList=sw.lows.filter(v=>v<price).sort((x,y)=>y-x);
+  const resistance=resList[0]||Math.max(...candles.slice(-50).map(c=>c.high));
+  const support=supList[0]||Math.min(...candles.slice(-50).map(c=>c.low));
+  const liqHigh=Math.max(...candles.slice(-50).map(c=>c.high));
+  const liqLow=Math.min(...candles.slice(-50).map(c=>c.low));
+  const last=candles[candles.length-1], prev=candles[candles.length-2]||last;
+  const momentum=(price-closes[closes.length-4])/(a||price*0.001);
+
+  let score=0; const reasons=[];
+  if(ema9>ema21){score+=16;reasons.push("EMA 9, EMA 21-এর উপরে — short-term trend উপরের দিকে (bullish)।");}
+  else{score-=16;reasons.push("EMA 9, EMA 21-এর নিচে — short-term trend নিচের দিকে (bearish)।");}
+  if(price>ema50){score+=12;reasons.push("দাম EMA 50-এর উপরে — বড় trend এখনো buyer-দের পক্ষে।");}
+  else{score-=12;reasons.push("দাম EMA 50-এর নিচে — বড় trend seller-দের পক্ষে।");}
+  if(r>=55&&r<72){score+=12;reasons.push("RSI "+r.toFixed(0)+" — buyer-দের momentum শক্ত, কিন্তু overbought না।");}
+  else if(r>=72){score-=8;reasons.push("RSI "+r.toFixed(0)+" — overbought zone, উপরে গেলে correction আসতে পারে, সাবধান।");}
+  else if(r<=45&&r>28){score-=12;reasons.push("RSI "+r.toFixed(0)+" — seller-দের momentum শক্ত।");}
+  else if(r<=28){score+=8;reasons.push("RSI "+r.toFixed(0)+" — oversold zone, নিচে গেলে bounce আসতে পারে, সাবধান।");}
+  else reasons.push("RSI "+r.toFixed(0)+" — মাঝামাঝি zone, momentum পরিষ্কার না।");
+  if(hist>0){score+=12;reasons.push("MACD histogram positive — উপরের momentum বাড়ছে।");}
+  else{score-=12;reasons.push("MACD histogram negative — নিচের momentum বাড়ছে।");}
+  if(last.close>last.open&&last.close>prev.high){score+=10;reasons.push("শেষ candle bullish এবং আগের candle-এর high ভেঙেছে — buyer শক্তিশালী।");}
+  else if(last.close<last.open&&last.close<prev.low){score-=10;reasons.push("শেষ candle bearish এবং আগের candle-এর low ভেঙেছে — seller শক্তিশালী।");}
+  score+=clamp(momentum*6,-14,14);
+  const distRes=(resistance-price)/(a||1), distSup=(price-support)/(a||1);
+  if(distRes<0.6){score-=8;reasons.push("দাম resistance-এর খুব কাছে — এখান থেকে reject হওয়ার ঝুঁকি আছে।");}
+  if(distSup<0.6){score+=8;reasons.push("দাম support-এর খুব কাছে — এখান থেকে bounce হওয়ার সম্ভাবনা আছে।");}
+
+  score=clamp(score,-92,92);
+  const buyPct=Math.round(clamp(50+score/2,4,96));
+  return {price,ema9,ema21,ema50,rsi:r,hist,atr:a,support,resistance,liqHigh,liqLow,
+          buyPct,sellPct:100-buyPct,reasons,score};
+}
+
+/* ================= GOLD LIVE DATA ================= */
+async function fetchGoldCandles(){
+  const raw=await getJSON(BINANCE+"/klines?symbol="+GOLD_SYMBOL+"&interval=15m&limit=200");
+  goldCandles=raw.map(k=>({time:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));
+  goldProxy=goldCandles[goldCandles.length-1].close;
+  return goldCandles;
+}
+async function fetchGoldSpot(){
+  try{
+    const d=await getJSON("https://api.gold-api.com/price/XAU");
+    // spot feed মাঝে মাঝে পুরোনো (stale) দাম দেয়; সেটা দিয়ে live দাম re-anchor করলে
+    // দাম প্রতি ১৫ সেকেন্ডে পেছনে লাফ দেয়। তাই spot শুধু fallback হিসেবে রাখা হয়,
+    // live tick চললে display সবসময় live tick-ই।
+    if(d&&d.price) goldSpot=+d.price;
+  }catch(e){ /* spot না পেলে proxy price-ই দেখাবে */ }
+}
+function goldDisplayPrice(){
+  // XAUUSDT live tick সরাসরি দেখানো হয় (কোনো scaling/re-anchor নয়),
+  // যাতে দাম TradingView-এর সঙ্গে মিলিয়ে প্রতি tick-এ নড়ে, পেছনে লাফ না দেয়।
+  if(!forexOpen()&&frozenPrice) return frozenPrice; // বন্ধ থাকলে শেষ দামেই আটকে থাকবে
+  if(goldLive) return goldLive;
+  return goldSpot||goldProxy;
+}
+function goldScale(){ const d=goldDisplayPrice(); return (d&&goldProxy)? d/goldProxy : 1; }
+function renderGoldPrice(tickDir){
+  const price=goldDisplayPrice(); if(!price) return;
+  const el=$("goldPrice");
+  el.textContent=fmt(price);
+  if(tickDir) el.className="bigPrice "+(tickDir>0?"up":"down");
+  if(goldDayOpen){
+    const chg=price-goldDayOpen, pct=chg/goldDayOpen*100;
+    $("goldChange").innerHTML=(chg>=0?"▲ +":"▼ ")+fmt(chg)+" ("+fmt(pct)+"%) <span class='meta'>আজকের move</span>";
+    $("goldChange").className="change "+(chg>=0?"up":"down");
+    if(!tickDir) el.className="bigPrice "+(chg>=0?"up":"down");
+  }
+  $("goldUpdated").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Dhaka"});
+}
+
+async function refreshGold(){
+  try{
+    await Promise.all([fetchGoldCandles(),fetchGoldSpot()]);
+    const p=goldDisplayPrice();
+    goldDayOpen=goldCandles[Math.max(0,goldCandles.length-97)].close*goldScale();
+    renderGoldPrice(0);
+    $("goldSource").textContent="Source: XAU live tick feed + Gold spot (XAU)";
+    $("dataStatus").textContent="Live ✓";
+  }catch(e){
+    $("dataStatus").textContent="Data error — internet check করো";
+    $("goldChange").textContent="Live data পাওয়া যাচ্ছে না। Internet / VPN check করে page refresh করো।";
+  }
+}
+
+/* Gold price live tick: websocket (aggTrade) + REST fallback polling */
+function onGoldTick(newProxy){
+  if(!newProxy) return;
+  const prev=goldDisplayPrice();
+  goldProxy=newProxy;
+  if(goldCandles.length) goldCandles[goldCandles.length-1].close=newProxy;
+  if(Date.now()-goldLiveAt<5000) return; // XAU live tick চলছে, ওটাই display হবে
+  const now=goldDisplayPrice();
+  renderGoldPrice(prev? Math.sign(now-prev) : 0);
+}
+function onGoldLiveTick(mid,bid,ask){
+  if(!mid) return;
+  const prev=goldDisplayPrice();
+  goldLive=mid; goldLiveAt=Date.now();
+  const now=goldDisplayPrice();
+  renderGoldPrice(prev? Math.sign(now-prev) : 0);
+  liveChartTick(now);
+  const ba=$("goldBidAsk");
+  if(ba&&bid&&ask){
+    ba.innerHTML=!forexOpen()?"<span class='down'>● MARKET CLOSED — শেষ দামে আটকে আছে</span>":"Bid <b class='down'>"+fmt(bid)+"</b> &nbsp; Ask <b class='up'>"+fmt(ask)+"</b> &nbsp; <span class='up'>● LIVE</span>";
+  }
+}
+let xauWs=null, paxgWs=null;
+function goldWebSocket(){ startXauWs(); startPaxgWs(); }
+function startXauWs(){
+  if(xauWs&&(xauWs.readyState===0||xauWs.readyState===1)) return;
+  try{
+    xauWs=new WebSocket("wss://fstream.binance.com/stream?streams=xauusdt@bookTicker/xauusdt@aggTrade");
+    xauWs.onmessage=ev=>{
+      const d=JSON.parse(ev.data).data; if(!d) return;
+      if(d.b&&d.a) onGoldLiveTick((+d.b+ +d.a)/2,+d.b,+d.a);
+      else if(d.p) onGoldLiveTick(+d.p,0,0);
+    };
+    xauWs.onclose=()=>{ xauWs=null; setTimeout(startXauWs,2000); };
+    xauWs.onerror=()=>{ try{xauWs.close();}catch(e){} };
+  }catch(e){ xauWs=null; }
+}
+function startPaxgWs(){
+  if(paxgWs&&(paxgWs.readyState===0||paxgWs.readyState===1)) return;
+  try{
+    const sym=GOLD_SYMBOL.toLowerCase();
+    paxgWs=new WebSocket("wss://stream.binance.com:9443/stream?streams="+sym+"@aggTrade/"+sym+"@bookTicker");
+    paxgWs.onmessage=ev=>{
+      const d=JSON.parse(ev.data).data; if(!d) return;
+      if(d.p) onGoldTick(+d.p);
+      else if(d.b&&d.a) onGoldTick((+d.b+ +d.a)/2);
+    };
+    paxgWs.onclose=()=>{ paxgWs=null; setTimeout(startPaxgWs,5000); };
+    paxgWs.onerror=()=>{ try{paxgWs.close();}catch(e){} };
+  }catch(e){ paxgWs=null; }
+}
+async function pollGoldPrice(){ // WebView-তে websocket block হলে প্রতি সেকেন্ডে এটা দিয়ে live চলবে
+  try{
+    const d=await getJSON("https://fapi.binance.com/fapi/v1/ticker/bookTicker?symbol=XAUUSDT");
+    if(d.bidPrice&&d.askPrice){ onGoldLiveTick((+d.bidPrice+ +d.askPrice)/2,+d.bidPrice,+d.askPrice); return; }
+    throw new Error("no book");
+  }catch(e){
+    try{
+      const d=await getJSON(BINANCE+"/ticker/price?symbol="+GOLD_SYMBOL);
+      onGoldTick(+d.price);
+    }catch(e2){}
+  }
+}
+
+
+/* ===== LIVE TICK CHART: উপরের দামের একই feed থেকে candle আঁকা ===== */
+let liveCandles=[], lastDraw=0, frozenPrice=null;
+async function loadLiveCandles(){
+  try{
+    let url="https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1m&limit=60";
+    if(!forexOpen()){
+      const now=new Date(); let fri=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),22,0,0));
+      while(fri.getTime()>now.getTime()||fri.getUTCDay()!==5) fri=new Date(fri.getTime()-86400000);
+      url+="&endTime="+fri.getTime();
+    }
+    const d=await getJSON(url);
+    liveCandles=d.map(k=>({time:+k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));
+    if(!forexOpen()&&liveCandles.length){ frozenPrice=liveCandles[liveCandles.length-1].close; renderGoldPrice(0); }
+    drawLiveChart();
+  }catch(e){}
+}
+function liveChartTick(price){
+  if(!price||!forexOpen()) return; // market বন্ধ: chart যেখানে থেমেছে সেখানেই আটকে থাকবে
+  const minute=Math.floor(Date.now()/60000)*60000;
+  let last=liveCandles[liveCandles.length-1];
+  if(!last||last.time<minute){
+    liveCandles.push({time:minute,open:price,high:price,low:price,close:price});
+    if(liveCandles.length>60) liveCandles.shift();
+  }else{
+    last.close=price; last.high=Math.max(last.high,price); last.low=Math.min(last.low,price);
+  }
+  if(Date.now()-lastDraw>200){ lastDraw=Date.now(); drawLiveChart(); }
+}
+function drawLiveChart(){
+  const cv=$("liveChart"); if(!cv||!liveCandles.length) return;
+  const ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  const data=liveCandles.slice(-48);
+  let hi=Math.max(...data.map(c=>c.high)), lo=Math.min(...data.map(c=>c.low));
+  const pad=(hi-lo)*0.12||1; hi+=pad; lo-=pad;
+  const L=14,R=150,T=18,B=18, plotW=W-L-R, plotH=H-T-B;
+  const y=v=>T+(hi-v)/(hi-lo)*plotH;
+  ctx.fillStyle="#0d141d"; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#1d2938"; ctx.lineWidth=1; ctx.font="20px system-ui";
+  for(let i=0;i<=4;i++){ const v=hi-(hi-lo)*i/4, gy=y(v);
+    ctx.beginPath();ctx.moveTo(L,gy);ctx.lineTo(L+plotW,gy);ctx.stroke();
+    ctx.fillStyle="#9fb0c0"; ctx.fillText(fmt(v),L+plotW+10,gy+7); }
+  const cw=plotW/data.length;
+  data.forEach((c,i)=>{
+    const x=L+i*cw+cw/2, up=c.close>=c.open, col=up?"#18c964":"#ff4d5e";
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
+    const bw=Math.max(4,cw*0.62);
+    ctx.fillRect(x-bw/2,y(Math.max(c.open,c.close)),bw,Math.max(3,Math.abs(y(c.open)-y(c.close))));
+  });
+  const last=data[data.length-1], ly=y(last.close);
+  ctx.strokeStyle="#f5c542"; ctx.setLineDash([8,6]); ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(L,ly);ctx.lineTo(L+plotW,ly);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#f5c542"; ctx.font="bold 26px system-ui";
+  ctx.fillText(fmt(last.close),L+plotW+10,ly+9);
+}
+loadLiveCandles();
+setInterval(loadLiveCandles,60000);
+
+/* ================= ANALYSIS 1 : এখনই লাইভ ================= */
+function levelBox(label,value,cls){return `<div class="level"><div class="l">${label}</div><div class="v ${cls||""}">${value}</div></div>`;}
+function probBar(buy,sell){
+  return `<div class="bar"><div class="buyPart" style="width:${buy}%"></div><div class="sellPart" style="width:${sell}%"></div></div>
+  <div style="display:flex;justify-content:space-between;font-weight:900">
+    <span class="up">BUY ${buy}%</span><span class="down">SELL ${sell}%</span></div>`;
+}
+async function runAnalysis1(){
+  const btn=$("btnA1"); btn.disabled=true; btn.textContent="⏳ Live data analysis চলছে…";
+  try{
+    await refreshGold();
+    if(!goldCandles.length) throw new Error("no data");
+    const s=goldScale(), a=analyse(goldCandles);
+    const price=a.price*s, buy=a.buyPct>=a.sellPct;
+    const dir=buy?"BUY":"SELL", pct=Math.max(a.buyPct,a.sellPct);
+    const atrV=a.atr*s;
+    let sl,tp1,tp2,tp3;
+    if(buy){ sl=Math.min(price-atrV*1.2,(a.support*s)-atrV*0.25); const risk=price-sl;
+      tp1=price+risk; tp2=price+risk*2; tp3=price+risk*3; }
+    else{ sl=Math.max(price+atrV*1.2,(a.resistance*s)+atrV*0.25); const risk=sl-price;
+      tp1=price-risk; tp2=price-risk*2; tp3=price-risk*3; }
+    const waitNote=(!forexOpen()?`<p class="wait" style="font-weight:900">🔴 Market Closed (শনি–রবিবার) — এটা শেষ candle-এর হিসাব, এখন entry নিও না। Market খুললে আবার Analysis চাপ দাও।</p>`:"")+(pct<70?`<p class="wait" style="font-weight:900">⚠️ Chance 70%-এর নিচে — এখন ট্রেড না নিয়ে WAIT করা ভালো। পরিষ্কার setup-এর জন্য Analysis 2 দেখো।</p>`:"");
+    $("result1").innerHTML=`
+      <div class="symbol">ANALYSIS 1 — এখনকার লাইভ অবস্থা (${new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Dhaka"})})</div>
+      <div class="dir ${buy?"up":"down"}">${buy?"🟢":"🔴"} ${dir} — ${pct}% chance</div>
+      ${probBar(a.buyPct,a.sellPct)}${waitNote}
+      <div class="levels">
+        ${levelBox("Entry (এখনকার দাম)",fmt(price))}
+        ${levelBox("Stop Loss (SL)",fmt(sl),"down")}
+        ${levelBox("TP1 (1:1)",fmt(tp1),"up")}
+        ${levelBox("TP2 (1:2)",fmt(tp2),"up")}
+        ${levelBox("TP3 (1:3)",fmt(tp3),"up")}
+      </div>
+      <div class="levels">
+        ${levelBox("Support",fmt(a.support*s))}
+        ${levelBox("Resistance",fmt(a.resistance*s))}
+        ${levelBox("Liquidity উপরে",fmt(a.liqHigh*s))}
+        ${levelBox("Liquidity নিচে",fmt(a.liqLow*s))}
+        ${levelBox("RSI (14)",a.rsi.toFixed(0))}
+        ${levelBox("ATR (volatility)",fmt(atrV))}
+      </div>
+      <b>কেন এই ${dir}? (শেখার জন্য বিস্তারিত)</b>
+      <ul class="reasons">${a.reasons.map(r=>`<li>${r}</li>`).join("")}</ul>
+      <p class="meta">Liquidity মানে: উপরে ${fmt(a.liqHigh*s)} আর নিচে ${fmt(a.liqLow*s)}-এর বাইরে অনেকের stop-loss জমে আছে — দাম প্রায়ই ওই level ছুঁয়ে (liquidity grab করে) তারপর উল্টো দিকে ঘুরতে পারে। SL দাম ছুঁলে setup বাতিল — তখন আর ধরে রেখো না।</p>`;
+    $("result1").classList.add("show");
+    $("result1").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){
+    $("result1").innerHTML="<b class='down'>Live data পাওয়া যায়নি।</b> <span class='meta'>Internet check করে আবার Analysis চাপ দাও।</span>";
+    $("result1").classList.add("show");
+  }finally{ btn.disabled=false; btn.innerHTML="📊 Analysis 1<br><span style='font-size:13px;font-weight:700'>এখনই লাইভ অ্যানালাইসিস (Buy/Sell %)</span>"; }
+}
+
+/* ================= ANALYSIS 2 : পরের সেটআপ / লেভেল প্ল্যান ================= */
+async function runAnalysis2(){
+  const btn=$("btnA2"); btn.disabled=true; btn.textContent="⏳ 15m chart analysis চলছে…";
+  try{
+    await refreshGold();
+    if(!goldCandles.length) throw new Error("no data");
+    const s=goldScale(), a=analyse(goldCandles);
+    const price=a.price*s, atrV=a.atr*s;
+    const sup=a.support*s, res=a.resistance*s;
+    // Analysis 2 সবসময় Analysis 1-এর trend-এর দিকেই প্ল্যান দেবে, উল্টো দিকে না
+    // Trend BUY হলে support-এ dip-এ BUY plan, trend SELL হলে resistance-এ rally-তে SELL plan
+    const buyPlan=a.buyPct>=a.sellPct;
+    let trigger,sl,tp1,tp2,tp3,chance,planTitle,why=[];
+    if(buyPlan){
+      trigger=sup+atrV*0.15; sl=sup-atrV*0.55; const risk=trigger-sl;
+      tp1=trigger+risk; tp2=trigger+risk*2; tp3=trigger+risk*3;
+      chance=clamp(Math.round(a.buyPct+8),5,92);
+      planTitle="🟢 BUY setup — trend অনুযায়ী support থেকে bounce";
+      why=[
+        `দাম এখন ${fmt(price)}। নিচের support ${fmt(sup)} — দাম ওই zone-এ (${fmt(trigger)}-এর আশেপাশে) এলে buyer-রা আবার সক্রিয় হতে পারে।`,
+        `Support-এর নিচে ${fmt(a.liqLow*s)} পর্যন্ত liquidity (stop-loss) জমে আছে — দাম একবার নিচে গিয়ে liquidity grab করে উপরে উঠলে সেটা শক্তিশালী BUY confirmation।`,
+        `Confirmation: 15m candle support-এর উপরে bullish close দিলে / লম্বা নিচের wick (rejection) দেখালে তবেই entry ভাবো। সরাসরি দাম ছুঁলেই entry নিও না।`,
+        `SL ${fmt(sl)}-এর নিচে 15m candle close হলে setup বাতিল — support ভেঙে গেছে ধরে নিতে হবে।`
+      ];
+    }else{
+      trigger=res-atrV*0.15; sl=res+atrV*0.55; const risk=sl-trigger;
+      tp1=trigger-risk; tp2=trigger-risk*2; tp3=trigger-risk*3;
+      chance=clamp(Math.round(a.sellPct+8),5,92);
+      planTitle="🔴 SELL setup — trend অনুযায়ী resistance থেকে rejection";
+      why=[
+        `দাম এখন ${fmt(price)}। উপরের resistance ${fmt(res)} — দাম ওই zone-এ (${fmt(trigger)}-এর আশেপাশে) এলে seller-রা আবার সক্রিয় হতে পারে।`,
+        `Resistance-এর উপরে ${fmt(a.liqHigh*s)} পর্যন্ত liquidity (stop-loss) জমে আছে — দাম একবার উপরে গিয়ে liquidity grab করে নিচে নামলে সেটা শক্তিশালী SELL confirmation।`,
+        `Confirmation: 15m candle resistance-এর নিচে bearish close দিলে / লম্বা উপরের wick (rejection) দেখালে তবেই entry ভাবো। সরাসরি দাম ছুঁলেই entry নিও না।`,
+        `SL ${fmt(sl)}-এর উপরে 15m candle close হলে setup বাতিল — resistance ভেঙে breakout হয়েছে ধরে নিতে হবে।`
+      ];
+    }
+    lastPlan={buyPlan,trigger,sl,tp1,tp2,tp3,sup,res,liqHigh:a.liqHigh*s,liqLow:a.liqLow*s,scale:s};
+    $("result2").innerHTML=`
+      <div class="symbol">ANALYSIS 2 — পরের সেটআপ প্ল্যান (15m)</div>
+      <div class="dir ${buyPlan?"up":"down"}">${planTitle}</div>
+      <p style="font-size:18px">দাম <b>${fmt(trigger)}</b> zone-এ এলে <b class="${buyPlan?"up":"down"}">${buyPlan?"BUY":"SELL"}</b> নেওয়ার chance প্রায় <b>${chance}%</b> (confirmation পেলে)।</p>
+      ${!forexOpen()?`<p class="wait" style="font-weight:900">🔴 Market Closed (শনি–রবিবার) — এই প্ল্যান শেষ candle অনুযায়ী; market খোলার পর দাম gap দিতে পারে, তখন আবার Analysis করে নিও।</p>`:""}
+      ${chance<70?`<p class="wait" style="font-weight:900">⚠️ Chance 70%-এর নিচে — এই setup-এও এখন WAIT করো, confirmation ছাড়া entry নিও না।</p>`:""}
+      <p class="meta">Analysis 1-এ trend ${buyPlan?"BUY":"SELL"} (${Math.max(a.buyPct,a.sellPct)}%), তাই Analysis 2-এর প্ল্যানও একই দিকে — দুটো উল্টো দিকে যাবে না।</p>
+      ${probBar(a.buyPct,a.sellPct)}
+      <div class="levels">
+        ${levelBox("Trigger / Entry zone",fmt(trigger))}
+        ${levelBox("Stop Loss (SL)",fmt(sl),"down")}
+        ${levelBox("TP1 (1:1)",fmt(tp1),"up")}
+        ${levelBox("TP2 (1:2)",fmt(tp2),"up")}
+        ${levelBox("TP3 (1:3)",fmt(tp3),"up")}
+      </div>
+      <div class="levels">
+        ${levelBox("Support",fmt(sup))}${levelBox("Resistance",fmt(res))}
+        ${levelBox("Liquidity উপরে",fmt(a.liqHigh*s))}${levelBox("Liquidity নিচে",fmt(a.liqLow*s))}
+      </div>
+      <b>কেন এই প্ল্যান? (শেখার জন্য বিস্তারিত)</b>
+      <ul class="reasons">${why.concat(a.reasons).map(r=>`<li>${r}</li>`).join("")}</ul>
+      <p class="meta">বিপরীত প্ল্যানও মাথায় রাখো: দাম যদি ${buyPlan?fmt(res):fmt(sup)} level শক্তভাবে ভেঙে 15m candle close দেয়, তাহলে এই প্ল্যান বাতিল করে breakout-এর দিকে নতুন করে analysis করো (Analysis 1 আবার চাপ দাও)।</p>`;
+    $("result2wrap").classList.add("show");
+    drawAnnotated();
+    $("result2wrap").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){
+    $("result2").innerHTML="<b class='down'>Live data পাওয়া যায়নি।</b> <span class='meta'>Internet check করে আবার চেষ্টা করো।</span>";
+    $("result2wrap").classList.add("show");
+  }finally{ btn.disabled=false; btn.innerHTML="🎯 Analysis 2<br><span style='font-size:13px;font-weight:700'>পরের সেটআপ — কোন লেভেলে ট্রেড নেব</span>"; }
+}
+
+/* ============ MARK করা CHART (canvas screenshot) ============ */
+function drawAnnotated(){
+  if(!lastPlan||!goldCandles.length) return;
+  const cv=$("annotated"), ctx=cv.getContext("2d");
+  const W=cv.width,H=cv.height,s=lastPlan.scale;
+  const data=goldCandles.slice(-48).map(c=>({o:c.open*s,h:c.high*s,l:c.low*s,c:c.close*s}));
+  const levels=[
+    {p:lastPlan.liqHigh,label:"Liquidity ↑ "+fmt(lastPlan.liqHigh),color:"#c792ff"},
+    {p:lastPlan.res,label:"Resistance "+fmt(lastPlan.res),color:"#ff4d5e"},
+    {p:lastPlan.trigger,label:"ENTRY "+fmt(lastPlan.trigger),color:"#f5c542"},
+    {p:lastPlan.sl,label:"SL "+fmt(lastPlan.sl),color:"#ff4d5e"},
+    {p:lastPlan.tp1,label:"TP1 "+fmt(lastPlan.tp1),color:"#18c964"},
+    {p:lastPlan.tp2,label:"TP2 "+fmt(lastPlan.tp2),color:"#18c964"},
+    {p:lastPlan.tp3,label:"TP3 "+fmt(lastPlan.tp3),color:"#18c964"},
+    {p:lastPlan.sup,label:"Support "+fmt(lastPlan.sup),color:"#3ea6ff"},
+    {p:lastPlan.liqLow,label:"Liquidity ↓ "+fmt(lastPlan.liqLow),color:"#c792ff"}
+  ];
+  let hi=Math.max(...data.map(d=>d.h),...levels.map(l=>l.p));
+  let lo=Math.min(...data.map(d=>d.l),...levels.map(l=>l.p));
+  const pad=(hi-lo)*0.06||1; hi+=pad; lo-=pad;
+  const L=16,R=210,T=54,B=30, plotW=W-L-R, plotH=H-T-B;
+  const y=p=>T+(hi-p)/(hi-lo)*plotH;
+  ctx.fillStyle="#0d141d"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#f5c542"; ctx.font="bold 26px system-ui";
+  ctx.fillText("SUMON MRIDHA — XAU/USD 15m Setup",L,34);
+  ctx.fillStyle="#9fb0c0"; ctx.font="17px system-ui";
+  ctx.fillText(new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"})+" (Dhaka)",L+430,34);
+  // grid
+  ctx.strokeStyle="#1d2938"; ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){ const gy=T+plotH*i/5; ctx.beginPath();ctx.moveTo(L,gy);ctx.lineTo(L+plotW,gy);ctx.stroke();
+    ctx.fillStyle="#9fb0c0"; ctx.font="15px system-ui";
+    ctx.fillText(fmt(hi-(hi-lo)*i/5),L+plotW+8,gy+5); }
+  // candles
+  const cw=plotW/data.length;
+  data.forEach((d,i)=>{
+    const x=L+i*cw+cw/2, up=d.c>=d.o;
+    ctx.strokeStyle=up?"#18c964":"#ff4d5e"; ctx.fillStyle=ctx.strokeStyle; ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y(d.h));ctx.lineTo(x,y(d.l));ctx.stroke();
+    const bw=Math.max(3,cw*0.62);
+    ctx.fillRect(x-bw/2,y(Math.max(d.o,d.c)),bw,Math.max(2,Math.abs(y(d.o)-y(d.c))));
+  });
+  // level lines + labels (ডানদিকে, overlap এড়াতে sort করে)
+  const sorted=[...levels].sort((a,b)=>y(a.p)-y(b.p));
+  let lastY=-99;
+  sorted.forEach(lv=>{
+    const ly=y(lv.p);
+    ctx.strokeStyle=lv.color; ctx.lineWidth=lv.label.startsWith("ENTRY")?3:2;
+    ctx.setLineDash([8,6]); ctx.beginPath();ctx.moveTo(L,ly);ctx.lineTo(L+plotW,ly);ctx.stroke();ctx.setLineDash([]);
+    const ty=Math.max(ly+5,lastY+20); lastY=ty;
+    ctx.fillStyle=lv.color; ctx.font="bold 16px system-ui";
+    ctx.fillText(lv.label,L+plotW+52,ty);
+  });
+  // arrow at entry
+  const ey=y(lastPlan.trigger);
+  ctx.fillStyle="#f5c542"; ctx.beginPath();
+  ctx.moveTo(L+plotW-6,ey); ctx.lineTo(L+plotW-34,ey-11); ctx.lineTo(L+plotW-34,ey+11);
+  ctx.closePath(); ctx.fill();
+}
+function downloadChart(){
+  const a=document.createElement("a");
+  a.download="SUMON-MRIDHA-gold-setup.png";
+  a.href=$("annotated").toDataURL("image/png");
+  a.click();
+}
+
+/* ================= SCREEN 2 : 20 REAL FOREX PAIRS ================= */
+const pairState={};
+function buildPairGrid(){
+  $("pairGrid").innerHTML=PAIRS.map(([sym,name])=>`
+    <div class="pair" id="pair-${sym}">
+      <div class="name">${name}</div>
+      <div class="p" id="price-${sym}">—</div>
+      <div class="c" id="chg-${sym}">loading…</div>
+      <div class="signal waitS" id="sig-${sym}">WAIT — analysis…</div>
+      <div class="histLbl">আগের ৫ candle (সবুজ W=Win, লাল L=Loss, হলুদ W=Wait)</div>
+      <div class="hist" id="hist-${sym}"></div>
+    </div>`).join("");
+}
+function setTf(tf,btn){
+  pairTf=tf;
+  document.querySelectorAll(".tf button").forEach(b=>b.classList.toggle("active",b===btn));
+  refreshPairSignals();
+}
+const signalLock={};   // এক candle = এক signal
+const candleCache={};  // sym|tf -> candles (candle শুরুর মুহূর্তে instant signal-এর জন্য)
+function tfMsNow(){ return (pairTf==="1m"?1:pairTf==="5m"?5:15)*60000; }
+function candleStartNow(tfMs){ return Math.floor(Date.now()/tfMs)*tfMs; }
+function recordSignal(sym,tf,start,buyPct){
+  try{ localStorage.setItem("sig|"+sym+"|"+tf+"|"+start,buyPct); }catch(e){}
+}
+function storedSignal(sym,tf,start){
+  try{ const v=localStorage.getItem("sig|"+sym+"|"+tf+"|"+start); return v==null?null:+v; }catch(e){ return null; }
+}
+function showSignal(sym,a){
+  const el=$("sig-"+sym); if(!el) return;
+  if(a.buyPct>=70){ el.className="signal buy"; el.textContent=`🟢 UP / BUY ${a.buyPct}%`; }
+  else if(a.sellPct>=70){ el.className="signal sell"; el.textContent=`🔴 DOWN / SELL ${a.sellPct}%`; }
+  else{
+    const lean=a.buyPct>=a.sellPct?`UP ঝোঁক ${a.buyPct}%`:`DOWN ঝোঁক ${a.sellPct}%`;
+    el.className="signal waitS"; el.textContent=`🟡 WAIT (${lean})`;
+  }
+  el.title=`Buy ${a.buyPct}% / Sell ${a.sellPct}% • RSI ${a.rsi.toFixed(0)}`;
+}
+function renderHistory(sym,candles,tfMs){
+  const el=$("hist-"+sym); if(!el) return;
+  const curStart=candleStartNow(tfMs);
+  const completed=candles.filter(c=>c.time<curStart);
+  const prev5=completed.slice(-5);
+  if(prev5.length<5||completed.length<35){ el.innerHTML="<span class='meta'>candle data কম</span>"; return; }
+  const maxRange=Math.max(...prev5.map(c=>c.high-c.low))||1;
+  let wins=0,losses=0,waits=0;
+  const cols=prev5.map(c=>{
+    const idx=completed.indexOf(c);
+    // আসল দেখানো signal-এর record থাকলে সেটাই; না থাকলে আগের candle দিয়ে recheck
+    const stored=storedSignal(sym,pairTf,c.time);
+    const buyPct=stored!=null?stored:analyse(completed.slice(0,idx)).buyPct;
+    const sellPct=100-buyPct;
+    const up=c.close>c.open, down=c.close<c.open;
+    let mark,color;
+    if(buyPct>=70){ if(up){mark="W";color="var(--green)";wins++;} else {mark="L";color="var(--red)";losses++;} }
+    else if(sellPct>=70){ if(down){mark="W";color="var(--green)";wins++;} else {mark="L";color="var(--red)";losses++;} }
+    else { mark="W"; color="var(--amber)"; waits++; }
+    const cc=up?"var(--green)":"var(--red)";
+    const bodyH=Math.max(5,Math.round(Math.abs(c.close-c.open)/maxRange*44));
+    const wickH=Math.max(3,Math.round((c.high-c.low)/maxRange*22));
+    return `<div class="hc"><div class="wick" style="height:${wickH}px;background:${cc}"></div><div class="body" style="height:${bodyH}px;background:${cc}"></div><div class="wick" style="height:${Math.max(3,wickH/2)}px;background:${cc}"></div><div class="mark" style="color:${color}">${mark}</div></div>`;
+  }).join("");
+  el.innerHTML=cols+`<div class="sum"><span style="color:var(--green)">W : ${wins}</span><br><span style="color:var(--red)">L : ${losses}</span><br><span style="color:var(--amber)">WAIT : ${waits}</span></div>`;
+}
+/* candle শুরুর ঠিক মুহূর্তে cache থেকে instant signal — feed-এর অপেক্ষা নয় */
+function instantSignals(){
+  if(!forexOpen()) return;
+  const tfMs=tfMsNow(), curStart=candleStartNow(tfMs);
+  PAIRS.forEach(([sym])=>{
+    const key=sym+"|"+pairTf+"|"+curStart;
+    if(signalLock[key]) return;
+    const cache=candleCache[sym+"|"+pairTf];
+    if(!cache||cache.length<35) return;
+    let completed=cache.filter(c=>c.time<curStart);
+    // সদ্য শেষ হওয়া candle feed-এ এখনো না এলে live দাম দিয়ে close ধরে নেওয়া হয়
+    const prevStart=curStart-tfMs;
+    if(completed.length&&completed[completed.length-1].time<prevStart&&pairState[sym]){
+      const open=completed[completed.length-1].close, close=pairState[sym];
+      completed=completed.concat([{time:prevStart,open,high:Math.max(open,close),low:Math.min(open,close),close}]);
+    }
+    if(completed.length<35) return;
+    const a=analyse(completed);
+    showSignal(sym,a);
+    signalLock[key]=true;
+    recordSignal(sym,pairTf,curStart,a.buyPct);
+  });
+}
+let lastCandleIdx=null;
+setInterval(()=>{
+  const idx=Math.floor(Date.now()/tfMsNow());
+  if(lastCandleIdx!==null&&idx!==lastCandleIdx){ instantSignals(); setTimeout(refreshPairSignals,1500); }
+  lastCandleIdx=idx;
+},200);
+async function refreshPairSignals(){
+  const tfAtStart=pairTf;
+  await Promise.all(PAIRS.map(async([sym])=>{
+    try{
+      const data=await getJSON(`https://biquote.io/api/${sym}/ohlc?interval=${tfAtStart}&limit=120`);
+      const candles=(data.bars||[]).map(b=>({time:Date.parse(b.openTime),open:+b.open,high:+b.high,low:+b.low,close:+b.close}))
+        .filter(c=>isFinite(c.close)).sort((a,b)=>a.time-b.time);
+      if(candles.length<30) throw new Error("few candles");
+      candleCache[sym+"|"+tfAtStart]=candles;
+      if(tfAtStart!==pairTf) return;
+      const el=$("sig-"+sym); if(!el) return;
+      const tfMs=tfMsNow(), curStart=candleStartNow(tfMs);
+      const key=sym+"|"+pairTf+"|"+curStart;
+      renderHistory(sym,candles,tfMs);
+      if(signalLock[key]&&forexOpen()) return; // lock করা signal বদলাবে না
+      const completed=candles.filter(c=>c.time<curStart);
+      const stale=!completed.length||curStart-completed[completed.length-1].time>tfMs*3;
+      if(!forexOpen()){ el.className="signal waitS"; el.textContent="🟡 WAIT — Market Closed (শেষ candle)"; return; }
+      if(stale||completed.length<35){ el.className="signal waitS"; el.textContent="🟡 WAIT — data আসছে…"; return; }
+      const a=analyse(completed);
+      showSignal(sym,a);
+      signalLock[key]=true;
+      recordSignal(sym,pairTf,curStart,a.buyPct);
+    }catch(e){
+      const el=$("sig-"+sym);
+      const key=sym+"|"+pairTf+"|"+candleStartNow(tfMsNow());
+      if(el&&!signalLock[key]){el.className="signal waitS";el.textContent="WAIT — data error, আবার চেষ্টা হচ্ছে";}
+    }
+  }));
+  $("pairUpdated").textContent="🔒 চলমান candle-এর signal lock করা ("+pairTf+") — candle শেষ হলেই সঙ্গে সঙ্গে নতুন signal";
+}
+function pairDecimals(sym){ return sym.includes("JPY")?3:5; }
+function updatePairPrice(sym,price,pct,marketState){
+  const pEl=$("price-"+sym), cEl=$("chg-"+sym); if(!pEl||!isFinite(price)) return;
+  const prev=pairState[sym];
+  pEl.textContent=fmt(price,pairDecimals(sym));
+  pEl.style.color=prev==null?"":(price>prev?"var(--green)":price<prev?"var(--red)":"");
+  pairState[sym]=price;
+  if(marketState==="closed"){ cEl.textContent="🔴 Market Closed (শেষ দাম)"; cEl.className="c down"; }
+  else if(isFinite(pct)){ cEl.textContent=(pct>=0?"▲ +":"▼ ")+fmt(pct)+"% (আজ)"; cEl.className="c "+(pct>=0?"up":"down"); }
+}
+function pairsWebSocket(){ /* forex price polling দিয়ে আসে */ }
+async function pollPairPrices(){
+  try{
+    const q=PAIRS.map(p=>"symbols="+p[0]).join("&");
+    const data=await getJSON("https://biquote.io/api/latest?"+q);
+    const list=Array.isArray(data)?data:(data.ticks||data.items||Object.values(data||{}));
+    list.forEach(d=>{ if(d&&d.symbol) updatePairPrice(d.symbol,+(d.mid||d.bid),+d.dayDiffPercent,d.marketState); });
+  }catch(e){}
+}
+
+/* ================= INIT ================= */
+buildPairGrid();
+refreshGold();
+goldWebSocket();
+pollPairPrices();
+pairsWebSocket();
+refreshPairSignals();
+setInterval(refreshGold,30000);          // gold candle/spot refresh
+setInterval(pollGoldPrice,1000);         // live tick fallback (প্রতি ১ সেকেন্ড)
+setInterval(()=>{fetchGoldSpot().then(()=>renderGoldPrice(0));},15000); // spot re-sync
+setInterval(pollPairPrices,2000);        // forex live price refresh (2s)
+setInterval(refreshPairSignals,20000);   // history/cache refresh (lock করা signal বদলায় না)
+setInterval(()=>{ const k='|'+pairTf+'|'+candleStartNow(tfMsNow()); if(forexOpen()&&PAIRS.some(([sym])=>!signalLock[sym+k])) refreshPairSignals(); },4000); // কোনো pair-এর signal বাকি থাকলে দ্রুত retry
+/* candle বদলের মুহূর্তে instantSignals() উপরে 200ms watcher দিয়ে চলে */
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>
