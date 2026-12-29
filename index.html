@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SUMON MRIDHA — Forex Gold & Crypto Trade</title>
+<title>BD Trade Pro — Forex Gold & Crypto Trade</title>
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" type="image/png" href="logo.png">
-<meta name="description" content="SUMON MRIDHA — Forex Gold & Crypto Trade. Live XAU/USD gold price, TradingView chart and indicator-based analysis.">
+<meta name="description" content="BD Trade Pro — Forex Gold & Crypto Trade. Live XAU/USD gold price, TradingView chart and indicator-based analysis.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -99,9 +99,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-
 <body>
 <div class="wrap">
   <header>
-    <img class="logo" src="logo.png" alt="SUMON MRIDHA logo">
-    <h1>SUMON MRIDHA</h1>
-    <div class="sub">Forex Gold &bull; Crypto Trade</div>
+    <img class="logo" src="logo.png" alt="BD Trade Pro logo">
+    <h1>BD TRADE PRO</h1>
+    <div class="sub">Forex Gold &bull; Crypto Trade &bull; by Sumon Mridha</div>
     <div class="topbar">
       <span class="pill"><span id="marketDot" class="dot"></span><b id="marketStatus">Market checking…</b></span>
       <span class="pill">ঢাকা সময়: <b id="clock">--:--:--</b></span>
@@ -198,7 +198,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-
     ⚠️ <b>ঝুঁকির সতর্কতা:</b> এখানকার % হলো indicator-ভিত্তিক সম্ভাবনার হিসাব — 100% নিশ্চিত signal বলে কিছু নেই।
     কোনো signal-ই লাভের গ্যারান্টি দেয় না। নিজের ঝুঁকি বুঝে, ছোট lot / ছোট amount দিয়ে, আগে demo-তে যাচাই করে তারপর ট্রেড নাও।
   </div>
-  <footer>SUMON MRIDHA &bull; Forex Gold + Forex/Binary Analysis &bull; <b>v1.3.0 — Photo Logo + Instant Signal</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
+  <footer>BD TRADE PRO &bull; Forex Gold + Forex/Binary Analysis &bull; <b>v1.3.1 — BD Trade Pro</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
 </div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
@@ -717,7 +717,7 @@ function drawAnnotated(){
   const y=p=>T+(hi-p)/(hi-lo)*plotH;
   ctx.fillStyle="#0d141d"; ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#f5c542"; ctx.font="bold 26px system-ui";
-  ctx.fillText("SUMON MRIDHA — XAU/USD 15m Setup",L,34);
+  ctx.fillText("BD TRADE PRO — XAU/USD 15m Setup",L,34);
   ctx.fillStyle="#9fb0c0"; ctx.font="17px system-ui";
   ctx.fillText(new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"})+" (Dhaka)",L+430,34);
   // grid
@@ -753,7 +753,7 @@ function drawAnnotated(){
 }
 function downloadChart(){
   const a=document.createElement("a");
-  a.download="SUMON-MRIDHA-gold-setup.png";
+  a.download="BD-Trade-Pro-gold-setup.png";
   a.href=$("annotated").toDataURL("image/png");
   a.click();
 }
