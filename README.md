@@ -1,4 +1,4 @@
-# SUMON MRIDHA — Forex Gold & Crypto Trade
+# BD Trade Pro — Forex Gold & Crypto Trade
 
 Live XAU/USD (gold) price, TradingView chart, and indicator-based analysis
 (RSI, MACD, EMA, liquidity, candles) — Screen 1: Forex Trade (Gold),
