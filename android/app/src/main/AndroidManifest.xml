@@ -8,7 +8,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="SUMON MRIDHA"
+        android:label="BD Trade Pro"
         android:supportsRtl="true"
         android:theme="@style/Theme.SumonMridha"
         android:usesCleartextTraffic="false">
