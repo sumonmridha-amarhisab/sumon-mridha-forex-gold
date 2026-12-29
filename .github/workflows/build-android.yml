@@ -55,18 +55,18 @@ jobs:
 
       - name: Rename outputs
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk SUMON-MRIDHA-v1.3.0.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab SUMON-MRIDHA-v1.3.0.aab
-          ls -lh SUMON-MRIDHA-v1.3.0.apk SUMON-MRIDHA-v1.3.0.aab
+          cp android/app/build/outputs/apk/release/app-release.apk BD-Trade-Pro-v1.3.1.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab BD-Trade-Pro-v1.3.1.aab
+          ls -lh BD-Trade-Pro-v1.3.1.apk BD-Trade-Pro-v1.3.1.aab
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SUMON-MRIDHA-v1.3.0-apk
-          path: SUMON-MRIDHA-v1.3.0.apk
+          name: BD-Trade-Pro-v1.3.1-apk
+          path: BD-Trade-Pro-v1.3.1.apk
 
       - name: Upload AAB (Play Store)
         uses: actions/upload-artifact@v4
         with:
-          name: SUMON-MRIDHA-v1.3.0-aab
-          path: SUMON-MRIDHA-v1.3.0.aab
+          name: BD-Trade-Pro-v1.3.1-aab
+          path: BD-Trade-Pro-v1.3.1.aab
