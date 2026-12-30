@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from environment variables / GitHub secrets:
+//   KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+// If they are absent the release build falls back to debug signing,
+// so a free installable APK still builds. Never commit a keystore.
+def keystorePath = System.getenv('KEYSTORE_PATH')
+def hasReleaseKeystore = keystorePath != null && file(keystorePath).exists()
+
+android {
+    namespace 'com.sumonmridha.forexgold.admin'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.sumonmridha.forexgold.admin'
+        minSdk 24
+        targetSdk 35
+        versionCode 100
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

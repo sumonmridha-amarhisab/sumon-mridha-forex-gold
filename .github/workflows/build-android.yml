@@ -1,4 +1,4 @@
-name: Build Android APK & AAB
+name: Build Android APK & AAB (Customer + Admin)
 
 on:
   push:
@@ -51,22 +51,36 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --stacktrace
+          ./gradlew :app:assembleRelease :app:bundleRelease :admin:assembleRelease :admin:bundleRelease --stacktrace
 
       - name: Rename outputs
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk BD-Trade-Pro-v1.3.1.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab BD-Trade-Pro-v1.3.1.aab
-          ls -lh BD-Trade-Pro-v1.3.1.apk BD-Trade-Pro-v1.3.1.aab
+          cp android/app/build/outputs/apk/release/app-release.apk BD-Trade-Pro-v1.4.0.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab BD-Trade-Pro-v1.4.0.aab
+          cp android-admin/build/outputs/apk/release/admin-release.apk BD-Trade-Pro-Admin-v1.0.0.apk
+          cp android-admin/build/outputs/bundle/release/admin-release.aab BD-Trade-Pro-Admin-v1.0.0.aab
+          ls -lh BD-Trade-Pro-v1.4.0.apk BD-Trade-Pro-v1.4.0.aab BD-Trade-Pro-Admin-v1.0.0.apk BD-Trade-Pro-Admin-v1.0.0.aab
 
-      - name: Upload APK
+      - name: Upload customer APK
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-v1.3.1-apk
-          path: BD-Trade-Pro-v1.3.1.apk
+          name: BD-Trade-Pro-v1.4.0-apk
+          path: BD-Trade-Pro-v1.4.0.apk
 
-      - name: Upload AAB (Play Store)
+      - name: Upload customer AAB (Play Store)
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-v1.3.1-aab
-          path: BD-Trade-Pro-v1.3.1.aab
+          name: BD-Trade-Pro-v1.4.0-aab
+          path: BD-Trade-Pro-v1.4.0.aab
+
+      - name: Upload admin APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BD-Trade-Pro-Admin-v1.0.0-apk
+          path: BD-Trade-Pro-Admin-v1.0.0.apk
+
+      - name: Upload admin AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: BD-Trade-Pro-Admin-v1.0.0-aab
+          path: BD-Trade-Pro-Admin-v1.0.0.aab

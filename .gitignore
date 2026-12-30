@@ -8,6 +8,7 @@ local.properties
 
 # Build output
 android/app/build/
+android-admin/build/
 android/build/
 android/.gradle/
 *.apk

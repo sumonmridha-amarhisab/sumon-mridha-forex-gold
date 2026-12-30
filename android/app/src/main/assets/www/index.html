@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SUMON MRIDHA — Forex Gold & Crypto Trade</title>
+<title>BD Trade Pro — Forex Gold & Crypto Trade</title>
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" type="image/png" href="logo.png">
-<meta name="description" content="SUMON MRIDHA — Forex Gold & Crypto Trade. Live XAU/USD gold price, TradingView chart and indicator-based analysis.">
+<meta name="description" content="BD Trade Pro — Forex Gold & Crypto Trade. Live XAU/USD gold price, TradingView chart and indicator-based analysis.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -94,20 +94,116 @@ canvas#annotated{width:100%;height:auto;border-radius:14px;border:1px solid var(
 .warn{border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);border-radius:14px;padding:13px 15px;line-height:1.7;font-size:14px}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.7}
+/* ===== v1.4.0: auth, banner, dollar sell, chat, profile ===== */
+.topRow{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.brandTitle{font-size:clamp(26px,6.5vw,44px);letter-spacing:.06em;font-weight:900;line-height:1.1;
+  background:linear-gradient(90deg,#ffd54d,#ff7a00 45%,#e91e63 80%,#00ffa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.avatarBtn{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--panel2);
+  color:var(--gold);font-weight:900;font-size:20px;cursor:pointer;overflow:hidden;padding:0}
+.avatarBtn img{width:100%;height:100%;object-fit:cover;display:block}
+.sellBanner{margin:16px 0 4px;border-radius:20px;padding:18px 16px;text-align:center;color:#fff;
+  background:linear-gradient(120deg,#f5b301,#ff7a00 55%,#e91e63);box-shadow:0 12px 32px rgba(233,30,99,.28)}
+.sellBanner .t{font-size:clamp(18px,5vw,24px);font-weight:900;text-shadow:0 1px 4px rgba(0,0,0,.4);line-height:1.45}
+.sellBanner button{margin-top:13px;width:100%;max-width:520px;padding:16px;border:0;border-radius:14px;
+  background:#111;color:#ffd54d;font-size:20px;font-weight:900;cursor:pointer}
+.viewWrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+.viewHead{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.backBtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;
+  padding:10px 16px;font-weight:900;cursor:pointer;font-size:15px}
+.viewTitle{font-size:24px;font-weight:900}
+.rateRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rateName{font-size:20px;font-weight:900}
+.rateAmt{color:var(--green);font-weight:900;font-size:19px}
+.acctRow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d141d;
+  border:1px dashed #33465e;border-radius:12px;padding:11px 13px;margin-top:9px;font-size:14px;word-break:break-all}
+.copyBtn{flex:none;border:0;border-radius:10px;background:var(--gold);color:#1a1400;font-weight:900;padding:9px 14px;cursor:pointer}
+.payRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.payRow span{padding:8px 13px;border-radius:999px;font-size:13px;font-weight:900;color:#fff}
+.contactRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.contactRow a{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:14px;color:#fff;font-weight:900;font-size:16px}
+.chatOpenBtn{width:100%;margin-top:11px;padding:15px;border-radius:14px;border:1px solid var(--gold);
+  background:transparent;color:#ffd54d;font-weight:900;font-size:16px;cursor:pointer}
+.authWrap{max-width:440px;margin:0 auto;padding:34px 18px 40px;text-align:center}
+.authLogo{width:128px;height:128px;border-radius:28px;display:block;margin:8px auto 14px;box-shadow:0 14px 40px rgba(0,255,163,.18)}
+.googleBtn{width:100%;padding:16px;border:0;border-radius:14px;background:#fff;color:#111;font-weight:900;font-size:17px;cursor:pointer;margin-top:18px}
+.googleBtn:disabled{opacity:.55}
+.authNote{color:var(--muted);font-size:13px;line-height:1.7;margin-top:16px}
+.modalBack{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modalBack.show{display:flex}
+.modal{background:var(--panel2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;
+  max-height:92vh;overflow:auto;padding:20px 18px 26px}
+.modal h3{margin:2px 0 12px;font-size:20px}
+.fieldLbl{display:block;color:var(--muted);font-size:13px;margin:13px 0 5px;font-weight:700}
+.fieldIn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d141d;color:var(--text);font-size:16px}
+.profPhoto{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin:4px auto 8px;border:3px solid var(--gold);background:var(--panel)}
+.chatBox{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.bubble{max-width:82%;padding:11px 14px;border-radius:17px;font-size:15px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+.bubble.me{margin-left:auto;background:linear-gradient(180deg,#ffd968,var(--gold));color:#1a1400;border-bottom-right-radius:5px}
+.bubble.them{margin-right:auto;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble img{max-width:100%;border-radius:12px;display:block}
+.bubble .tm{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.chatInputRow{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}
+.chatInputRow input[type=text]{flex:1;min-width:0;padding:13px;border-radius:13px;border:1px solid var(--line);background:#0d141d;color:var(--text);font-size:16px}
+.chatInputRow button{flex:none;border:0;border-radius:13px;background:var(--gold);color:#1a1400;font-weight:900;padding:13px 16px;cursor:pointer;font-size:16px}
+.updateBanner{background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.55);border-radius:14px;
+  padding:13px 15px;margin:14px 0;line-height:1.6;font-weight:700}
+.updateBanner a{color:#ffd54d}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1d2938;color:#fff;
+  border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{display:block}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<!-- ============ AUTH GATE (Registration / Login) ============ -->
+<div id="authView" class="hidden">
+  <div class="authWrap">
+    <img class="authLogo" src="logo.png" alt="BD Trade Pro logo">
+    <div class="brandTitle">BD TRADE PRO</div>
+    <div class="sub">Forex Gold &bull; Crypto Trade &bull; Dollar Sell</div>
+    <h2 style="margin:26px 0 0;font-size:22px">Registration / Login</h2>
+    <button class="googleBtn" id="googleBtn" onclick="googleLogin()">G&nbsp;&nbsp;Connect with Google</button>
+    <div class="authNote" id="authMsg">বাটনে চাপ দিলে ফোনের Gmail গুলো দেখাবে।<br>
+    নিজের main Gmail বেছে নিলেই অ্যাকাউন্ট তৈরি হয়ে যাবে।<br>
+    আপনার চ্যাট ও লেনদেনের হিসাব ওই Gmail-এই সেভ থাকবে — ফোন বদলালেও হারাবে না।</div>
+    <p class="authNote"><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></p>
+  </div>
+</div>
+
+<!-- ============ FORCE UPDATE (blocking) ============ -->
+<div id="updateView" class="hidden">
+  <div class="authWrap">
+    <img class="authLogo" src="logo.png" alt="BD Trade Pro logo">
+    <div class="brandTitle">BD TRADE PRO</div>
+    <h2 style="margin:24px 0 0;font-size:23px">🔄 নতুন আপডেট এসেছে</h2>
+    <div class="authNote" id="updateMsg">অ্যাপ চালাতে হলে আগে নতুন version আপডেট করতে হবে।<br>
+    আপডেটের পর আগের অ্যাকাউন্টেই ফিরে আসবেন — চ্যাট/হিসাব কিছুই হারাবে না।</div>
+    <a id="updateBtn" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(180deg,#ffd968,var(--gold));color:#1a1400;font-weight:900;font-size:17px">⬇️ এখনই আপডেট করুন</a>
+  </div>
+</div>
+
+<div class="wrap hidden" id="appView">
+  <div id="softUpdate"></div>
   <header>
-    <img class="logo" src="logo.png" alt="SUMON MRIDHA logo">
-    <h1>SUMON MRIDHA</h1>
-    <div class="sub">Forex Gold &bull; Crypto Trade</div>
+    <div class="topRow">
+      <div>
+        <div class="brandTitle">BD TRADE PRO</div>
+        <div class="sub" style="text-align:left">Forex Gold &bull; Crypto Trade &bull; by Sumon Mridha</div>
+      </div>
+      <button class="avatarBtn" id="avatarBtn" onclick="openProfile()" title="প্রোফাইল">S</button>
+    </div>
     <div class="topbar">
       <span class="pill"><span id="marketDot" class="dot"></span><b id="marketStatus">Market checking…</b></span>
       <span class="pill">ঢাকা সময়: <b id="clock">--:--:--</b></span>
       <span class="pill">Data: <b id="dataStatus">Connecting…</b></span>
     </div>
   </header>
+
+  <!-- ============ DOLLAR SELL BANNER (title-এর নিচে, Screen tab-এর উপরে) ============ -->
+  <div class="sellBanner">
+    <div class="t">💵 Dollar বিক্রি করতে চাইলে<br>নিচে ক্লিক করুন</div>
+    <button onclick="openSell()">Dollar Sell →</button>
+  </div>
 
   <nav>
     <button id="tab1" class="active" onclick="showScreen(1)">Screen 1<br>Forex Trade (Gold)</button>
@@ -198,8 +294,75 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-
     ⚠️ <b>ঝুঁকির সতর্কতা:</b> এখানকার % হলো indicator-ভিত্তিক সম্ভাবনার হিসাব — 100% নিশ্চিত signal বলে কিছু নেই।
     কোনো signal-ই লাভের গ্যারান্টি দেয় না। নিজের ঝুঁকি বুঝে, ছোট lot / ছোট amount দিয়ে, আগে demo-তে যাচাই করে তারপর ট্রেড নাও।
   </div>
-  <footer>SUMON MRIDHA &bull; Forex Gold + Forex/Binary Analysis &bull; <b>v1.3.0 — Photo Logo + Instant Signal</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
+  <footer>BD TRADE PRO &bull; Forex Gold + Forex/Binary Analysis + Dollar Sell &bull; <b>v1.4.0 — BD Trade Pro</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
 </div>
+
+<!-- ============ DOLLAR SELL VIEW ============ -->
+<div id="sellView" class="hidden">
+  <div class="viewWrap">
+    <div class="viewHead">
+      <button class="backBtn" onclick="closeSell()">← ফিরে যান</button>
+      <div class="viewTitle">💵 Dollar Sell</div>
+    </div>
+    <div id="pairList"><div class="card meta">রেট লোড হচ্ছে…</div></div>
+    <div class="card">
+      <b style="font-size:17px">পেমেন্ট করা হয়</b>
+      <div class="payRow">
+        <span style="background:#e2136e">bKash</span>
+        <span style="background:#f6921e">Nagad</span>
+        <span style="background:#8c3494">Rocket</span>
+        <span style="background:#00a651">Upay</span>
+        <span style="background:#1565c0">Bank</span>
+      </div>
+      <p class="small" style="margin-top:10px">উপরের ID/Email কপি করে Dollar পাঠান, তারপর স্ক্রিনশট পাঠান WhatsApp / Messenger অথবা নিচের অ্যাপের চ্যাটে। যাচাই করে পেমেন্ট পাঠিয়ে দেওয়া হবে।</p>
+    </div>
+    <b style="font-size:17px">Dollar sell করার জন্য যোগাযোগ করুন</b>
+    <div class="contactRow">
+      <a id="waBtn" href="https://wa.me/8801968113453" target="_blank" rel="noopener" style="background:#25d366">WhatsApp</a>
+      <a id="msBtn" href="https://m.me/Sumon01968" target="_blank" rel="noopener" style="background:#0084ff">Messenger</a>
+    </div>
+    <button class="chatOpenBtn" onclick="openChat()">💬 অ্যাপের ভিতরেই চ্যাট করুন (স্ক্রিনশটসহ)</button>
+  </div>
+</div>
+
+<!-- ============ IN-APP CHAT VIEW ============ -->
+<div id="chatView" class="hidden">
+  <div class="viewWrap">
+    <div class="viewHead">
+      <button class="backBtn" onclick="closeChat()">← ফিরে যান</button>
+      <div class="viewTitle">💬 BD Trade Pro চ্যাট</div>
+    </div>
+    <div class="chatBox" id="chatBox"><div class="meta">মেসেজ লোড হচ্ছে…</div></div>
+    <div class="chatInputRow">
+      <input type="file" id="chatFile" accept="image/*" class="hidden">
+      <button onclick="document.getElementById('chatFile').click()" title="ছবি / স্ক্রিনশট পাঠান">📷</button>
+      <input type="text" id="chatText" placeholder="মেসেজ লিখুন…" onkeydown="if(event.key==='Enter')sendChatText()">
+      <button onclick="sendChatText()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROFILE PANEL ============ -->
+<div class="modalBack" id="profileModal">
+  <div class="modal">
+    <h3>👤 আমার প্রোফাইল</h3>
+    <img class="profPhoto" id="profPhoto" src="logo.png" alt="প্রোফাইল ছবি">
+    <div style="text-align:center">
+      <input type="file" id="profFile" accept="image/*" class="hidden">
+      <button class="backBtn" onclick="document.getElementById('profFile').click()">📷 ছবি বদলান</button>
+    </div>
+    <label class="fieldLbl">নাম</label>
+    <input class="fieldIn" id="profName" type="text" placeholder="আপনার নাম">
+    <label class="fieldLbl">ফোন নম্বর (WhatsApp)</label>
+    <input class="fieldIn" id="profPhone" type="tel" placeholder="01XXXXXXXXX">
+    <label class="fieldLbl">Gmail (অ্যাকাউন্ট)</label>
+    <input class="fieldIn" id="profEmail" type="text" readonly>
+    <button class="btn gold" style="width:100%;margin-top:18px" onclick="saveProfile()">সেভ করুন</button>
+    <button class="btn" style="width:100%;margin-top:10px;background:#2a1216;color:#ff8b96;border:1px solid rgba(255,77,94,.5)" onclick="logout()">Logout (অন্য Gmail দিয়ে ঢুকুন)</button>
+    <button class="btn" style="width:100%;margin-top:10px;background:var(--panel);color:var(--muted);border:1px solid var(--line)" onclick="closeProfile()">বন্ধ করুন</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
@@ -717,7 +880,7 @@ function drawAnnotated(){
   const y=p=>T+(hi-p)/(hi-lo)*plotH;
   ctx.fillStyle="#0d141d"; ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#f5c542"; ctx.font="bold 26px system-ui";
-  ctx.fillText("SUMON MRIDHA — XAU/USD 15m Setup",L,34);
+  ctx.fillText("BD TRADE PRO — XAU/USD 15m Setup",L,34);
   ctx.fillStyle="#9fb0c0"; ctx.font="17px system-ui";
   ctx.fillText(new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"})+" (Dhaka)",L+430,34);
   // grid
@@ -753,7 +916,7 @@ function drawAnnotated(){
 }
 function downloadChart(){
   const a=document.createElement("a");
-  a.download="SUMON-MRIDHA-gold-setup.png";
+  a.download="BD-Trade-Pro-gold-setup.png";
   a.href=$("annotated").toDataURL("image/png");
   a.click();
 }
@@ -916,6 +1079,320 @@ setInterval(pollPairPrices,2000);        // forex live price refresh (2s)
 setInterval(refreshPairSignals,20000);   // history/cache refresh (lock করা signal বদলায় না)
 setInterval(()=>{ const k='|'+pairTf+'|'+candleStartNow(tfMsNow()); if(forexOpen()&&PAIRS.some(([sym])=>!signalLock[sym+k])) refreshPairSignals(); },4000); // কোনো pair-এর signal বাকি থাকলে দ্রুত retry
 /* candle বদলের মুহূর্তে instantSignals() উপরে 200ms watcher দিয়ে চলে */
+</script>
+<!-- Firebase (free Spark plan): Auth + Firestore -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ================= BD TRADE PRO v1.4.0: Auth / Dollar Sell / Chat =================
+   Firebase web config: paste the "BD Trade Pro" project config below
+   (Firebase console > Project settings > Your apps > Web app).
+   Until then the login screen shows a setup notice. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAXkUxFQoor-aPxUUa9c9gSQ03g7_yHdf0",
+  authDomain: "bd-trade-pro.firebaseapp.com",
+  projectId: "bd-trade-pro",
+  storageBucket: "bd-trade-pro.firebasestorage.app",
+  messagingSenderId: "905159116308",
+  appId: "1:905159116308:web:26656d54a35f4330db0901"
+};
+const APP_VERSION = "1.4.0";
+const DEFAULT_RATES = {
+  whatsapp: "8801968113453",
+  messenger: "Sumon01968",
+  pairs: [
+    {name:"Binance", rate:"", accounts:[]},
+    {name:"ePay",    rate:"", accounts:[]},
+    {name:"Meta",    rate:"", accounts:[]}
+  ]
+};
+let fbAuth=null, fbDb=null, currentUser=null, userDoc={}, ratesData=DEFAULT_RATES;
+let unsubRates=null, unsubChat=null, unsubVersion=null, forceBlocked=false;
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+function showOnly(id){
+  ["authView","updateView","appView","sellView","chatView"].forEach(v=>{
+    $(v).classList.toggle("hidden", v!==id);
+  });
+  window.scrollTo(0,0);
+}
+function cmpVersion(a,b){ // >0 if a>b
+  const pa=String(a||"0").split(".").map(n=>parseInt(n,10)||0);
+  const pb=String(b||"0").split(".").map(n=>parseInt(n,10)||0);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){
+    if((pa[i]||0)!==(pb[i]||0)) return (pa[i]||0)-(pb[i]||0);
+  }
+  return 0;
+}
+
+/* ---------- Force update (config/appVersion) ---------- */
+function watchAppVersion(){
+  if(!fbDb||unsubVersion) return;
+  unsubVersion=fbDb.collection("config").doc("appVersion").onSnapshot(doc=>{
+    const d=doc.exists?doc.data():null;
+    if(d&&d.version&&cmpVersion(d.version,APP_VERSION)>0){
+      if(d.force){
+        forceBlocked=true;
+        if(d.message) $("updateMsg").textContent=d.message;
+        if(d.downloadUrl) $("updateBtn").href=d.downloadUrl;
+        showOnly("updateView");
+      }else{
+        $("softUpdate").innerHTML='<div class="updateBanner">🔄 নতুন version '+esc(d.version)+' এসেছে। '+
+          (d.downloadUrl?'<a href="'+esc(d.downloadUrl)+'" target="_blank" rel="noopener">এখানে চাপ দিয়ে আপডেট করুন</a>':'')+'</div>';
+      }
+    }else if(forceBlocked){
+      forceBlocked=false;
+      showOnly(currentUser?"appView":"authView");
+    }
+  },()=>{});
+}
+
+/* ---------- Auth ---------- */
+function initFirebase(){
+  if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey){
+    $("authMsg").innerHTML="⚙️ সেটআপ চলছে — একটু পরে আবার চেষ্টা করুন।<br>(Firebase config এখনো বসানো হয়নি)";
+    $("googleBtn").disabled=true;
+    showOnly("authView");
+    return;
+  }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  fbAuth=firebase.auth(); fbDb=firebase.firestore();
+  fbAuth.getRedirectResult().catch(()=>{});
+  watchAppVersion();
+  fbAuth.onAuthStateChanged(async user=>{
+    currentUser=user;
+    if(user){
+      await saveUserDoc(user);
+      renderAvatar();
+      if(!forceBlocked) showOnly("appView");
+      watchRates();
+    }else{
+      userDoc={};
+      if(unsubRates){unsubRates();unsubRates=null;}
+      if(unsubChat){unsubChat();unsubChat=null;}
+      if(!forceBlocked) showOnly("authView");
+    }
+  });
+}
+async function googleLogin(){
+  if(!fbAuth) return;
+  const btn=$("googleBtn"); btn.disabled=true; btn.textContent="⏳ Google খুলছে…";
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  try{
+    await fbAuth.signInWithPopup(provider);
+  }catch(e){
+    // Popup blocked / WebView: redirect পদ্ধতিতে চেষ্টা
+    const code=(e&&e.code)||"";
+    if(code.includes("popup")||code.includes("operation-not-supported")||code.includes("cancelled")){
+      try{ await fbAuth.signInWithRedirect(provider); return; }catch(e2){}
+    }
+    $("authMsg").innerHTML="⚠️ লগইন হয়নি ("+esc(code||"error")+").<br>আবার চেষ্টা করুন। অ্যাপে না হলে live link ব্রাউজারে খুলে লগইন করুন।";
+  }finally{
+    btn.disabled=false; btn.innerHTML="G&nbsp;&nbsp;Connect with Google";
+  }
+}
+async function saveUserDoc(user){
+  const ref=fbDb.collection("users").doc(user.uid);
+  try{
+    const snap=await ref.get();
+    const now=firebase.firestore.FieldValue.serverTimestamp();
+    if(snap.exists){
+      userDoc=snap.data()||{};
+      const patch={lastSeen:now,email:user.email||userDoc.email||""};
+      if(!userDoc.name&&user.displayName) patch.name=user.displayName;
+      if(!userDoc.photo&&user.photoURL) patch.photo=user.photoURL;
+      await ref.set(patch,{merge:true});
+      userDoc=Object.assign({},userDoc,patch);
+    }else{
+      userDoc={name:user.displayName||"",email:user.email||"",photo:user.photoURL||"",
+               phone:"",createdAt:now,lastSeen:now};
+      await ref.set(userDoc);
+    }
+  }catch(e){ userDoc={name:user.displayName||"",email:user.email||"",photo:user.photoURL||"",phone:""}; }
+}
+function renderAvatar(){
+  const btn=$("avatarBtn"); if(!btn) return;
+  const photo=userDoc.photo||(currentUser&&currentUser.photoURL)||"";
+  if(photo){ btn.innerHTML='<img src="'+esc(photo)+'" alt="">'; }
+  else{
+    const name=userDoc.name||(currentUser&&currentUser.displayName)||"S";
+    btn.textContent=name.trim().charAt(0).toUpperCase()||"S";
+  }
+}
+function logout(){
+  closeProfile();
+  if(fbAuth) fbAuth.signOut();
+}
+
+/* ---------- Profile ---------- */
+function openProfile(){
+  if(!currentUser) return;
+  $("profName").value=userDoc.name||currentUser.displayName||"";
+  $("profPhone").value=userDoc.phone||"";
+  $("profEmail").value=currentUser.email||"";
+  $("profPhoto").src=userDoc.photo||currentUser.photoURL||"logo.png";
+  $("profileModal").classList.add("show");
+}
+function closeProfile(){ $("profileModal").classList.remove("show"); }
+async function saveProfile(){
+  if(!currentUser||!fbDb) return;
+  const patch={name:$("profName").value.trim(),phone:$("profPhone").value.trim()};
+  try{
+    await fbDb.collection("users").doc(currentUser.uid).set(patch,{merge:true});
+    userDoc=Object.assign({},userDoc,patch);
+    renderAvatar(); toast("✅ প্রোফাইল সেভ হয়েছে"); closeProfile();
+  }catch(e){ toast("⚠️ সেভ হয়নি, আবার চেষ্টা করুন"); }
+}
+function compressImage(file,maxPx,maxBytes){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      let scale=Math.min(1,maxPx/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      let quality=0.78, out="";
+      for(let i=0;i<8;i++){
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        out=canvas.toDataURL("image/jpeg",quality);
+        if(out.length<maxBytes) break;
+        if(quality>0.45) quality-=0.12; else scale*=0.75;
+      }
+      resolve(out);
+    };
+    img.onerror=reject;
+    img.src=url;
+  });
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  const pf=$("profFile");
+  if(pf) pf.addEventListener("change",async()=>{
+    const file=pf.files&&pf.files[0]; if(!file||!currentUser) return;
+    try{
+      const dataUrl=await compressImage(file,256,120000);
+      await fbDb.collection("users").doc(currentUser.uid).set({photo:dataUrl},{merge:true});
+      userDoc.photo=dataUrl; $("profPhoto").src=dataUrl; renderAvatar();
+      toast("✅ ছবি সেভ হয়েছে");
+    }catch(e){ toast("⚠️ ছবি সেভ হয়নি"); }
+    pf.value="";
+  });
+  const cf=$("chatFile");
+  if(cf) cf.addEventListener("change",async()=>{
+    const file=cf.files&&cf.files[0]; if(!file) return;
+    try{
+      const dataUrl=await compressImage(file,800,700000);
+      await sendChatMessage("",dataUrl);
+    }catch(e){ toast("⚠️ ছবি পাঠানো যায়নি"); }
+    cf.value="";
+  });
+});
+
+/* ---------- Dollar Sell (config/rates, live) ---------- */
+function watchRates(){
+  if(!fbDb||unsubRates) return;
+  unsubRates=fbDb.collection("config").doc("rates").onSnapshot(doc=>{
+    const d=doc.exists?doc.data():null;
+    ratesData={
+      whatsapp:(d&&d.whatsapp)||DEFAULT_RATES.whatsapp,
+      messenger:(d&&d.messenger)||DEFAULT_RATES.messenger,
+      pairs:(d&&Array.isArray(d.pairs)&&d.pairs.length)?d.pairs:DEFAULT_RATES.pairs
+    };
+    renderRates();
+  },()=>renderRates());
+}
+function renderRates(){
+  $("waBtn").href="https://wa.me/"+String(ratesData.whatsapp).replace(/[^0-9]/g,"");
+  $("msBtn").href="https://m.me/"+String(ratesData.messenger).replace(/^https?:\/\/(www\.)?(m\.me|facebook\.com)\//,"");
+  $("pairList").innerHTML=ratesData.pairs.map(p=>{
+    const rate=p.rate?("1$ = "+esc(p.rate)+"৳"):"1$ = — ৳";
+    const accts=(p.accounts||[]).filter(a=>a&&(a.label||a.value)).map(a=>
+      '<div class="acctRow"><span>'+esc(a.label)+(a.label&&a.value?": ":"")+esc(a.value)+'</span>'+
+      (a.value?'<button class="copyBtn" onclick="copyText(this)" data-copy="'+esc(a.value)+'">📋 Copy</button>':"")+'</div>'
+    ).join("");
+    return '<div class="card"><div class="rateRow"><span class="rateName">'+esc(p.name)+'</span>'+
+      '<span class="rateAmt">'+rate+'</span></div>'+accts+
+      (accts?"":'<p class="small" style="margin-top:8px">অ্যাকাউন্ট শীঘ্রই দেওয়া হবে — WhatsApp/Messenger-এ যোগাযোগ করুন।</p>')+'</div>';
+  }).join("");
+}
+function copyText(btn){
+  const text=btn.getAttribute("data-copy")||"";
+  const done=()=>{ btn.textContent="✅ Copied"; setTimeout(()=>btn.textContent="📋 Copy",1800); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){ toast(text); }
+  document.body.removeChild(ta);
+}
+function openSell(){ renderRates(); showOnly("sellView"); }
+function closeSell(){ showOnly("appView"); }
+
+/* ---------- In-app chat (chats/{uid}/messages) ---------- */
+function openChat(){
+  if(!currentUser||!fbDb){ toast("আগে লগইন করুন"); return; }
+  showOnly("chatView");
+  if(unsubChat) unsubChat();
+  const box=$("chatBox"); box.innerHTML='<div class="meta">মেসেজ লোড হচ্ছে…</div>';
+  unsubChat=fbDb.collection("chats").doc(currentUser.uid).collection("messages")
+    .orderBy("createdAt","asc").limit(200)
+    .onSnapshot(snap=>{
+      if(snap.empty){
+        box.innerHTML='<div class="bubble them">আসসালামু আলাইকুম 👋 কত Dollar sell করতে চান? এখানে মেসেজ বা স্ক্রিনশট পাঠান।</div>';
+        return;
+      }
+      box.innerHTML=snap.docs.map(doc=>{
+        const m=doc.data(), mine=m.from==="user";
+        const tm=m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+        return '<div class="bubble '+(mine?"me":"them")+'">'+
+          (m.image?'<img src="'+esc(m.image)+'" alt="ছবি">':"")+
+          esc(m.text||"")+'<span class="tm">'+esc(tm)+'</span></div>';
+      }).join("");
+      window.scrollTo(0,document.body.scrollHeight);
+      // Admin-এর মেসেজ পড়া হয়েছে বলে mark করা
+      snap.docs.forEach(doc=>{
+        const m=doc.data();
+        if(m.from==="admin"&&!m.readByUser) doc.ref.update({readByUser:true}).catch(()=>{});
+      });
+    },()=>{ box.innerHTML='<div class="meta">মেসেজ লোড হয়নি — internet check করুন।</div>'; });
+}
+function closeChat(){
+  if(unsubChat){unsubChat();unsubChat=null;}
+  showOnly("sellView");
+}
+async function sendChatMessage(text,image){
+  if(!currentUser||!fbDb) return;
+  const now=firebase.firestore.FieldValue.serverTimestamp();
+  const chatRef=fbDb.collection("chats").doc(currentUser.uid);
+  await chatRef.collection("messages").add({
+    text:text||"", image:image||"", from:"user",
+    createdAt:now, readByAdmin:false, readByUser:true
+  });
+  await chatRef.set({
+    uid:currentUser.uid,
+    name:userDoc.name||currentUser.displayName||"",
+    email:currentUser.email||"",
+    lastMessage:image?"📷 ছবি পাঠিয়েছেন":text,
+    lastAt:now, lastFrom:"user",
+    unreadForAdmin:firebase.firestore.FieldValue.increment(1)
+  },{merge:true});
+}
+async function sendChatText(){
+  const inp=$("chatText"), text=inp.value.trim();
+  if(!text) return;
+  inp.value="";
+  try{ await sendChatMessage(text,""); }
+  catch(e){ toast("⚠️ মেসেজ যায়নি, আবার চেষ্টা করুন"); inp.value=text; }
+}
+
+initFirebase();
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

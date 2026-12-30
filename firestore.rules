@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// BD Trade Pro — Firestore security rules (free Spark plan)
+// Paste into Firebase console > Firestore Database > Rules > Publish.
+// Admin = the owner's Gmail only. Customer data stays separate per account.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'sumonmridhasj07@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Dollar rates / pairs / contact + published app version.
+    // Anyone may read (rates show in the app); only the admin may write.
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer profile: own account only; admin can read everyone.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid);
+      allow delete: if isAdmin();
+    }
+
+    // Chat thread summary (last message / unread count).
+    match /chats/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) || isAdmin();
+      allow delete: if isAdmin();
+
+      // Messages inside one customer's thread.
+      match /messages/{msgId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create: if (isOwner(uid) && request.resource.data.from == 'user')
+                      || (isAdmin() && request.resource.data.from == 'admin');
+        // Read-receipt flags only (readByAdmin / readByUser).
+        allow update: if (isOwner(uid) || isAdmin())
+          && request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly(['readByAdmin', 'readByUser']);
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Everything else is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

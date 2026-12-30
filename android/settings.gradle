@@ -12,5 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "SUMON-MRIDHA"
-include ':app'
+rootProject.name = "BD-Trade-Pro"
+include ':app', ':admin'
+project(':admin').projectDir = file('../android-admin')

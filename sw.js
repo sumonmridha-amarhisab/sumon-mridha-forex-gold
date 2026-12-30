@@ -1,8 +1,8 @@
-// SUMON MRIDHA v1.3.0 service worker.
+// BD Trade Pro v1.4.0 service worker.
 // Same-origin app shell: stale-while-revalidate. Cross-origin requests
 // (Binance, gold-api, biquote, TradingView) are NEVER intercepted, so
 // live prices/signals always come straight from the network.
-const CACHE = 'sumon-mridha-v1.3.0';
+const CACHE = 'bd-trade-pro-v1.4.0';
 const SHELL = ['./', 'index.html', 'logo.png', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'privacy-policy.html'];
 self.addEventListener('install', e => {
@@ -16,6 +16,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/admin.html')) return; // admin page is never cached in the customer app
   e.respondWith(
     caches.match(e.request).then(cached => {
       const network = fetch(e.request).then(res => {
