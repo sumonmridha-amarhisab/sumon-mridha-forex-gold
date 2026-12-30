@@ -294,7 +294,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-
     ⚠️ <b>ঝুঁকির সতর্কতা:</b> এখানকার % হলো indicator-ভিত্তিক সম্ভাবনার হিসাব — 100% নিশ্চিত signal বলে কিছু নেই।
     কোনো signal-ই লাভের গ্যারান্টি দেয় না। নিজের ঝুঁকি বুঝে, ছোট lot / ছোট amount দিয়ে, আগে demo-তে যাচাই করে তারপর ট্রেড নাও।
   </div>
-  <footer>BD TRADE PRO &bull; Forex Gold + Forex/Binary Analysis + Dollar Sell &bull; <b>v1.4.0 — BD Trade Pro</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
+  <footer>BD TRADE PRO &bull; Forex Gold + Forex/Binary Analysis + Dollar Sell &bull; <b>v1.4.1 — BD Trade Pro</b><br>Internet connection প্রয়োজন — live data ছাড়া signal আপডেট হবে না।<br><a href="privacy-policy.html" style="color:var(--muted)">Privacy Policy</a></footer>
 </div>
 
 <!-- ============ DOLLAR SELL VIEW ============ -->
@@ -1098,7 +1098,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "905159116308",
   appId: "1:905159116308:web:26656d54a35f4330db0901"
 };
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.4.1";
 const DEFAULT_RATES = {
   whatsapp: "8801968113453",
   messenger: "Sumon01968",
@@ -1177,9 +1177,36 @@ function initFirebase(){
     }
   });
 }
+function resetGoogleBtn(){
+  const btn=$("googleBtn"); btn.disabled=false;
+  btn.innerHTML="G&nbsp;&nbsp;Connect with Google";
+}
+/* Native sign-in (Android app): the app shows the phone's Gmail list and
+   sends back a Google ID token; Firebase then signs in with it. */
+window.onNativeGoogleToken=async function(idToken){
+  if(!fbAuth||!idToken){ resetGoogleBtn(); return; }
+  try{
+    const cred=firebase.auth.GoogleAuthProvider.credential(idToken);
+    await fbAuth.signInWithCredential(cred);
+  }catch(e){
+    $("authMsg").innerHTML="⚠️ লগইন হয়নি ("+esc((e&&e.code)||"error")+").<br>আবার চেষ্টা করুন।";
+  }finally{ resetGoogleBtn(); }
+};
+window.onNativeGoogleError=function(msg){
+  resetGoogleBtn();
+  if(msg==="cancelled"){
+    $("authMsg").textContent="লগইন বাতিল করা হয়েছে। আবার চেষ্টা করুন।";
+  }else{
+    $("authMsg").innerHTML="⚠️ লগইন হয়নি ("+esc(msg||"error")+").<br>আবার চেষ্টা করুন। অ্যাপে না হলে live link ব্রাউজারে খুলে লগইন করুন।";
+  }
+};
 async function googleLogin(){
   if(!fbAuth) return;
   const btn=$("googleBtn"); btn.disabled=true; btn.textContent="⏳ Google খুলছে…";
+  if(window.AndroidGoogle&&window.AndroidGoogle.signIn){
+    try{ window.AndroidGoogle.signIn(); return; }
+    catch(e){ resetGoogleBtn(); }
+  }
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
   try{
@@ -1192,7 +1219,7 @@ async function googleLogin(){
     }
     $("authMsg").innerHTML="⚠️ লগইন হয়নি ("+esc(code||"error")+").<br>আবার চেষ্টা করুন। অ্যাপে না হলে live link ব্রাউজারে খুলে লগইন করুন।";
   }finally{
-    btn.disabled=false; btn.innerHTML="G&nbsp;&nbsp;Connect with Google";
+    resetGoogleBtn();
   }
 }
 async function saveUserDoc(user){
@@ -1225,6 +1252,9 @@ function renderAvatar(){
 }
 function logout(){
   closeProfile();
+  if(window.AndroidGoogle&&window.AndroidGoogle.signOut){
+    try{ window.AndroidGoogle.signOut(); }catch(e){}
+  }
   if(fbAuth) fbAuth.signOut();
 }
 

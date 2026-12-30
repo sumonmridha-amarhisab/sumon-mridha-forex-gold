@@ -235,8 +235,33 @@ function initFirebase(){
     watchUsers(); watchChats(); watchRates(); watchVersion();
   });
 }
+function resetGoogleBtn(){
+  const btn=$("googleBtn"); btn.disabled=false;
+  btn.innerHTML="G&nbsp;&nbsp;Connect with Google";
+}
+/* Native sign-in (Admin Android app): phone's Gmail list -> ID token. */
+window.onNativeGoogleToken=async function(idToken){
+  if(!fbAuth||!idToken){ resetGoogleBtn(); return; }
+  try{
+    const cred=firebase.auth.GoogleAuthProvider.credential(idToken);
+    await fbAuth.signInWithCredential(cred);
+  }catch(e){
+    $("loginMsg").textContent="⚠️ লগইন হয়নি ("+((e&&e.code)||"error")+")। আবার চেষ্টা করুন।";
+  }finally{ resetGoogleBtn(); }
+};
+window.onNativeGoogleError=function(msg){
+  resetGoogleBtn();
+  $("loginMsg").textContent=(msg==="cancelled")
+    ?"লগইন বাতিল করা হয়েছে। আবার চেষ্টা করুন।"
+    :"⚠️ লগইন হয়নি ("+(msg||"error")+")। আবার চেষ্টা করুন।";
+};
 async function googleLogin(){
   if(!fbAuth) return;
+  const btn=$("googleBtn"); btn.disabled=true; btn.textContent="⏳ Google খুলছে…";
+  if(window.AndroidGoogle&&window.AndroidGoogle.signIn){
+    try{ window.AndroidGoogle.signIn(); return; }
+    catch(e){ resetGoogleBtn(); }
+  }
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
   try{ await fbAuth.signInWithPopup(provider); }
@@ -246,9 +271,14 @@ async function googleLogin(){
       try{ await fbAuth.signInWithRedirect(provider); return; }catch(e2){}
     }
     $("loginMsg").textContent="⚠️ লগইন হয়নি ("+(code||"error")+")। আবার চেষ্টা করুন।";
-  }
+  }finally{ resetGoogleBtn(); }
 }
-function logout(){ if(fbAuth) fbAuth.signOut(); }
+function logout(){
+  if(window.AndroidGoogle&&window.AndroidGoogle.signOut){
+    try{ window.AndroidGoogle.signOut(); }catch(e){}
+  }
+  if(fbAuth) fbAuth.signOut();
+}
 function showSec(name,btn){
   ["users","msgs","rates","update"].forEach(s=>$("sec-"+s).classList.toggle("hidden",s!==name));
   document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("on",b===btn));

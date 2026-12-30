@@ -17,8 +17,8 @@ android {
         applicationId 'com.sumonmridha.forexgold'
         minSdk 24
         targetSdk 35
-        versionCode 140
-        versionName '1.4.0'
+        versionCode 141
+        versionName '1.4.1'
     }
 
     signingConfigs {
@@ -47,4 +47,10 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    // Native Google sign-in (device Gmail account chooser) for the WebView
+    // bridge. Classic Play Services API: stable, plain-Java friendly.
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
 }

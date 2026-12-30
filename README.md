@@ -3,7 +3,7 @@
 Live XAU/USD (gold) price, TradingView chart, and indicator-based analysis
 (RSI, MACD, EMA, liquidity, candles) — Screen 1: Forex Trade (Gold),
 Screen 2: Forex / Binary Trade, with Analysis 1 & Analysis 2.
-**v1.4.0** adds Google sign-in, a **Dollar Sell** page (Binance/ePay/Meta rates
+**v1.4.1** adds native Google sign-in in the Android apps (the phone's Gmail account chooser instead of the web login form). **v1.4.0** added Google sign-in, a **Dollar Sell** page (Binance/ePay/Meta rates
 set live from the Admin panel, copyable account IDs, bKash/Nagad/Rocket/Upay/Bank
 payment, WhatsApp + Messenger contact) and in-app chat with photo/screenshot
 support. The owner manages users, messages, rates and forced app updates from a
@@ -20,7 +20,7 @@ https://sumonmridha-amarhisab.github.io/sumon-mridha-forex-gold/
 
 ### Android APK install করা
 1. GitHub repo-র **Actions** ট্যাব থেকে সর্বশেষ "Build Android APK & AAB" run খুলুন।
-2. নিচে **Artifacts** থেকে `BD-Trade-Pro-v1.4.0-apk` download করুন (zip-এর ভেতরে APK)।
+2. নিচে **Artifacts** থেকে `BD-Trade-Pro-v1.4.1-apk` download করুন (zip-এর ভেতরে APK)।
 3. ফোনে APK ফাইলটা খুলে install করুন। "Unknown apps" permission চাইলে allow করুন।
    (Play Store-এর বাইরে থেকে install করলে Android এই সতর্কতা দেখায় — এটা স্বাভাবিক।)
 
@@ -44,13 +44,13 @@ loss-এর ঝুঁকি থাকে। আগে demo-তে যাচা�
   Live at https://sumonmridha-amarhisab.github.io/sumon-mridha-forex-gold/admin.html
 - Android customer app (`android/app`): WebView wrapper loading the live page
   (so Google sign-in/chat work; bundled copy is an offline fallback),
-  package `com.sumonmridha.forexgold`, version 1.4.0 (140).
+  package `com.sumonmridha.forexgold`, version 1.4.1 (141).
 - Android admin app (`android-admin/`): same wrapper for the admin panel,
-  package `com.sumonmridha.forexgold.admin`, version 1.0.0 (100), ADMIN-badge icon.
+  package `com.sumonmridha.forexgold.admin`, version 1.0.1 (101), ADMIN-badge icon.
   Both are built by GitHub Actions as APK + AAB with the same release signing.
 
 ### Install the Android APK
-Download the `BD-Trade-Pro-v1.4.0-apk` artifact from the latest
+Download the `BD-Trade-Pro-v1.4.1-apk` artifact from the latest
 "Build Android APK & AAB" Actions run, unzip, and install the APK.
 Allow "install unknown apps" if Android asks.
 
@@ -60,6 +60,11 @@ indicator-based estimates with no guarantee of profit. Trading carries a
 high risk of loss; test on demo first.
 
 ## Version history
+- **v1.4.1** (2026-12-30) — Native Google sign-in in both Android apps:
+  tapping "Connect with Google" now shows the phone's Gmail account list
+  (Play Services account chooser) instead of the web email/password form;
+  the ID token is handed to Firebase Auth in the WebView. Browser login
+  unchanged. Customer versionCode 141; Admin 1.0.1 (101).
 - **v1.4.0** (2026-12-30) — Dollar Sell update: Google sign-in + profile, Dollar
   Sell banner/page with live admin-set rates and copyable accounts, in-app chat
   with images, separate Admin panel + Admin app (users/messages/rates/forced

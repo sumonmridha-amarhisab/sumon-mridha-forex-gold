@@ -1,8 +1,8 @@
-// BD Trade Pro v1.4.0 service worker.
+// BD Trade Pro v1.4.1 service worker.
 // Same-origin app shell: stale-while-revalidate. Cross-origin requests
 // (Binance, gold-api, biquote, TradingView) are NEVER intercepted, so
 // live prices/signals always come straight from the network.
-const CACHE = 'bd-trade-pro-v1.4.0';
+const CACHE = 'bd-trade-pro-v1.4.1';
 const SHELL = ['./', 'index.html', 'logo.png', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'privacy-policy.html'];
 self.addEventListener('install', e => {

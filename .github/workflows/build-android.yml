@@ -55,32 +55,32 @@ jobs:
 
       - name: Rename outputs
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk BD-Trade-Pro-v1.4.0.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab BD-Trade-Pro-v1.4.0.aab
-          cp android-admin/build/outputs/apk/release/admin-release.apk BD-Trade-Pro-Admin-v1.0.0.apk
-          cp android-admin/build/outputs/bundle/release/admin-release.aab BD-Trade-Pro-Admin-v1.0.0.aab
-          ls -lh BD-Trade-Pro-v1.4.0.apk BD-Trade-Pro-v1.4.0.aab BD-Trade-Pro-Admin-v1.0.0.apk BD-Trade-Pro-Admin-v1.0.0.aab
+          cp android/app/build/outputs/apk/release/app-release.apk BD-Trade-Pro-v1.4.1.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab BD-Trade-Pro-v1.4.1.aab
+          cp android-admin/build/outputs/apk/release/admin-release.apk BD-Trade-Pro-Admin-v1.0.1.apk
+          cp android-admin/build/outputs/bundle/release/admin-release.aab BD-Trade-Pro-Admin-v1.0.1.aab
+          ls -lh BD-Trade-Pro-v1.4.1.apk BD-Trade-Pro-v1.4.1.aab BD-Trade-Pro-Admin-v1.0.1.apk BD-Trade-Pro-Admin-v1.0.1.aab
 
       - name: Upload customer APK
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-v1.4.0-apk
-          path: BD-Trade-Pro-v1.4.0.apk
+          name: BD-Trade-Pro-v1.4.1-apk
+          path: BD-Trade-Pro-v1.4.1.apk
 
       - name: Upload customer AAB (Play Store)
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-v1.4.0-aab
-          path: BD-Trade-Pro-v1.4.0.aab
+          name: BD-Trade-Pro-v1.4.1-aab
+          path: BD-Trade-Pro-v1.4.1.aab
 
       - name: Upload admin APK
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-Admin-v1.0.0-apk
-          path: BD-Trade-Pro-Admin-v1.0.0.apk
+          name: BD-Trade-Pro-Admin-v1.0.1-apk
+          path: BD-Trade-Pro-Admin-v1.0.1.apk
 
       - name: Upload admin AAB
         uses: actions/upload-artifact@v4
         with:
-          name: BD-Trade-Pro-Admin-v1.0.0-aab
-          path: BD-Trade-Pro-Admin-v1.0.0.aab
+          name: BD-Trade-Pro-Admin-v1.0.1-aab
+          path: BD-Trade-Pro-Admin-v1.0.1.aab

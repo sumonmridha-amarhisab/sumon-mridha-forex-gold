@@ -1,0 +1,84 @@
+{
+  "project_info": {
+    "project_number": "905159116308",
+    "project_id": "bd-trade-pro",
+    "storage_bucket": "bd-trade-pro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:905159116308:android:3119287561522faddb0901",
+        "android_client_info": {
+          "package_name": "com.sumonmridha.forexgold"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "905159116308-m7lcu8uhp9kuioin4ik7848hqt117edl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sumonmridha.forexgold",
+            "certificate_hash": "c8a743bcfa1d9a8066a3e76b8d7448d52fc27324"
+          }
+        },
+        {
+          "client_id": "905159116308-fs1742f2c9uvgi1abuk1he4g33pabsip.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8FbQbDbASI-LDux3xQ25Mblv2_20lggs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "905159116308-fs1742f2c9uvgi1abuk1he4g33pabsip.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:905159116308:android:b79732cd17d18de3db0901",
+        "android_client_info": {
+          "package_name": "com.sumonmridha.forexgold.admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "905159116308-qe29t9jjv4f53hgd700ti0d0iav0ntbh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sumonmridha.forexgold.admin",
+            "certificate_hash": "c8a743bcfa1d9a8066a3e76b8d7448d52fc27324"
+          }
+        },
+        {
+          "client_id": "905159116308-fs1742f2c9uvgi1abuk1he4g33pabsip.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8FbQbDbASI-LDux3xQ25Mblv2_20lggs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "905159116308-fs1742f2c9uvgi1abuk1he4g33pabsip.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
